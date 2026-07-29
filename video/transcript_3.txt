@@ -1,0 +1,95 @@
+[00:00.000] ¡BOOM! ¡Funciona!
+[00:02.000] Química 3 analiza el prompt.
+[00:04.000] Se da cuenta de que no sabe nada del vuelo 13 de la Starship.
+[00:07.000] Emite una llamada a la herramienta de búsqueda web Light LLM, la traduce,
+[00:12.000] mi terminal ejecuta la búsqueda real en Internet,
+[00:15.000] le devuelve los datos a Kimi,
+[00:17.000] y Kimi me escupe un resumen perfecto en español sobre el amerizaje suave del Super Heavy.
+[00:22.000] Magia pura.
+[00:24.000] Hemos creado un Frankenstein tecnológico que funciona a la perfección.
+[00:28.000] ¡Quedan 45 minutos!
+[00:30.000] Es la hora del despliegue final.
+[00:32.000] El objetivo real del video.
+[00:34.000] Crear el pipeline automatizado para generar el curso de IA.
+[00:38.000] Yo diseño la arquitectura de una skill personalizada para Cloud Code.
+[00:42.000] Una skill es básicamente un conjunto de instrucciones,
+[00:45.000] prompts y scripts que le dan superpoderes a la gente.
+[00:48.000] Le paso a AntiGravity mis indicaciones
+[00:51.000] y él me estructura todo en una carpeta
+[00:53.000] .agents-skills-curso-agentes-ia.
+[00:59.000] El pipeline tiene seis pasos estrictos.
+[01:02.000] Primero, el agente debe leer mis apuntes en Markdown
+[01:05.000] y generar un guión de 1500 palabras con tono de presentador carismático.
+[01:10.000] Segundo, debe segmentar ese guión en partes pequeñas
+[01:13.000] cortando exactamente por los saltos de párrafo
+[01:16.000] para no romper las frases.
+[01:18.000] Tercero, debe ejecutar un script de Python
+[01:21.000] que hemos creado para llamar a la API de 11labs
+[01:24.000] y generar una locución de audio hiperrealista.
+[01:27.000] Cuarto, debe pasar ese audio por otro script de Python
+[01:30.000] con el modelo Whisper de OpenAI
+[01:32.000] para obtener una transcripción exacta
+[01:34.000] y un JSON con los timestamps de cada frase.
+[01:37.000] Esto será útil para el siguiente paso.
+[01:39.000] Quinto, debe inyectar todo esto en una plantilla HTML5
+[01:45.000] con CSS animado estilo Tech Blueprint,
+[01:48.000] fondo azul profundo, partículas y aspecto de panel de control.
+[01:52.000] Gracias a las marcas de tiempo,
+[01:54.000] las diapositivas irán cambiando automáticamente durante la visualización.
+[01:58.000] Todo esto de forma autónoma.
+[02:00.000] Le digo a Antigravity que lance el comando a través de Cloud Code
+[02:04.000] usando nuestra conexión a Kimi.
+[02:06.000] Y aquí, amigos, es donde la tensión se palpa.
+[02:09.000] Vemos la terminal scoopir logs.
+[02:11.000] El agente lee la skill.
+[02:13.000] Empieza a crear la carpeta del capítulo 1.
+[02:15.000] Genera el guión.
+[02:17.000] Lo divide.
+[02:18.000] Llama a 11labs.
+[02:19.000] Veo aparecer los archivos .mpe3 en mi disco duro.
+[02:23.000] Llama a Whisper.
+[02:25.000] Aparecen los JS o N con los milisegundos.
+[02:28.000] Empieza a picar el código HTML y CSS de las diapositivas.
+[02:34.000] El reloj marca que quedan cinco minutos.
+[02:36.000] Antigravity me confirma que la tarea ha terminado.
+[02:39.000] El agente se apaga.
+[02:41.000] Abro el archivo diapositivas-parte-1.html en el navegador.
+[02:48.000] Y esto que estáis viendo en pantalla es el resultado.
+[02:51.000] El fondo azul con la cuadrícula técnica se mueve.
+[02:54.000] El reproductor de audio está integrado.
+[02:56.000] Le doy al play y la voz sintética empieza a hablar
+[02:59.000] mientras el texto del guión se va mostrando en el panel lateral
+[03:02.000] perfectamente sincronizado.
+[03:04.000] ¡Es una locura!
+[03:06.000] Hace un año, coordinar la generación de texto,
+[03:09.000] síntesis de voz, transcripción temporal y maquetación web
+[03:13.000] nos habría llevado semanas de trabajo manual.
+[03:16.000] Hoy, un agente de IA orquestado por otro agente de IA
+[03:19.000] lo ha hecho en minutos.
+[03:21.000] Pero, como siempre en la ingeniería, hay que ser críticos.
+[03:24.000] El proyecto funciona, sí, pero no es perfecto.
+[03:27.000] Si os fijáis en las diapositivas, le pedí explícitamente
+[03:31.000] que pusiera una o dos frases por slide para que fuera dinámico.
+[03:35.000] Sin embargo, el modelo ha metido bloques de cuatro o cinco
+[03:38.000] frases de golpe.
+[03:40.000] Es un problema clásico de contexto.
+[03:42.000] Al procesar todo el pipeline de forma secuencial en una sola
+[03:45.000] pasada, el agente pierde el foco en los detalles finos del diseño
+[03:49.000] UI barra UX.
+[03:51.000] Y ahora quiero que penséis un poco.
+[03:53.000] ¿Cómo solucionaríais esto?
+[03:55.000] Todo esto que habéis visto no es más que un prototipo,
+[03:58.000] un ejemplo de lo que se puede hacer en tres horas peleando
+[04:01.000] contra los elementos.
+[04:02.000] Hay muchísimo margen de mejora.
+[04:04.000] ¿Queréis ver este proyecto llevado al extremo?
+[04:07.000] ¿Queréis un video donde optimicemos este pipeline buscando
+[04:10.000] el modelo más eficiente en coste?
+[04:12.000] ¿Donde con un solo prompt podamos tener el curso entero generado
+[04:15.000] en menos de 15 minutos ejecutando múltiples agentes en paralelo?
+[04:19.000] Uno para el guión, otro para el código, otro para el audio
+[04:23.000] y uno por capítulo, comunicándose entre sí?
+[04:26.000] Dejádmelo en los comentarios, reventad el botón de like
+[04:29.000] y suscribíos si no lo estáis.
+[04:31.000] Nos vemos en el próximo video, Construyendo el futuro.
+[04:34.000] ¡Hasta la próxima!

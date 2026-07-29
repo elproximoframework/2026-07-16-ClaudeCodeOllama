@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Despliegue LLM Local - Tech Blueprint</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&family=Inter:wght@300;400;600&family=Fira+Code:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* =========================================
+           CONFIGURACIÓN BASE - MODO AZUL TECH BLUEPRINT
+           ========================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body,
+        html {
+            height: 100%;
+            /* Degradado profundo azul tecnológico */
+            background: radial-gradient(circle at 50% 50%, #1e3a8a 0%, #0f172a 50%, #020617 100%);
+            color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+
+        .main-view {
+            display: flex;
+            height: 100vh;
+        }
+
+        .presentation-wrapper {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1500px;
+        }
+
+        /* =========================================
+           PANEL LATERAL (SCRIPT)
+           ========================================= */
+        #script-panel {
+            width: 450px;
+            flex-shrink: 0;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-left: 1px solid rgba(56, 189, 248, 0.4);
+            overflow-y: auto;
+            padding: 2.5rem;
+            z-index: 50;
+            box-shadow: -15px 0 30px rgba(0, 0, 0, 0.8), inset 2px 0 15px rgba(56, 189, 248, 0.05);
+            scroll-behavior: smooth;
+        }
+
+        #script-panel::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        #script-panel::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 1);
+        }
+
+        #script-panel::-webkit-scrollbar-thumb {
+            background: #0ea5e9;
+            border-radius: 10px;
+        }
+
+        #script-panel h2 {
+            font-family: 'Montserrat', sans-serif;
+            color: #7dd3fc;
+            margin-bottom: 1.2rem;
+            font-size: 1.1rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(125, 211, 252, 0.5);
+            display: flex;
+            align-items: center;
+        }
+
+        #script-panel .active-script {
+            color: #ffffff;
+            border-left: 3px solid #38bdf8;
+            padding-left: 18px;
+            background: linear-gradient(90deg, rgba(56, 189, 248, 0.15) 0%, transparent 100%);
+            border-radius: 0 8px 8px 0;
+            font-weight: 400;
+            line-height: 1.8;
+            font-size: 1rem;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
+        }
+
+        /* =========================================
+           DIAPOSITIVAS Y ESTILOS
+           ========================================= */
+        .slide {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem;
+            opacity: 0;
+            transform: scale(0.9) translateZ(-100px) rotateX(5deg);
+            transition: all 0.8s cubic-bezier(0.25, 1, 0.2, 1);
+        }
+
+        .slide.active {
+            display: flex;
+            z-index: 10;
+            opacity: 1;
+            transform: scale(1) translateZ(0) rotateX(0deg);
+        }
+
+        .tech-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            letter-spacing: -1px;
+            color: #ffffff;
+            text-shadow: 0 0 25px rgba(56, 189, 248, 0.8);
+            line-height: 1.1;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #ffffff, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Glassmorphism Técnico Adaptado */
+        .glass-box {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(56, 189, 248, 0.1);
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .glass-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.8), transparent);
+        }
+
+        /* =========================================
+           ANIMACIONES: FONDO BLUEPRINT Y OBJETOS
+           ========================================= */
+        .blueprint-grid {
+            position: absolute;
+            width: 300%;
+            height: 300%;
+            top: -100%;
+            left: -100%;
+            z-index: 0;
+            background-image:
+                linear-gradient(rgba(56, 189, 248, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.1) 1px, transparent 1px),
+                linear-gradient(rgba(255, 255, 255, 0.05) 2px, transparent 2px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.05) 2px, transparent 2px);
+            background-size: 40px 40px, 40px 40px, 200px 200px, 200px 200px;
+            animation: blueprint-pan 90s linear infinite;
+            transform: perspective(1000px) rotateX(60deg) scale(1.5);
+            transform-origin: center center;
+        }
+
+        @keyframes blueprint-pan {
+            0% {
+                transform: perspective(1000px) rotateX(60deg) scale(1.5) translateY(0);
+            }
+
+            100% {
+                transform: perspective(1000px) rotateX(60deg) scale(1.5) translateY(200px);
+            }
+        }
+
+        /* Iconos 3D y Movimiento */
+        .icon-3d {
+            filter: drop-shadow(0 15px 15px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 25px rgba(56, 189, 248, 0.5));
+            transform-style: preserve-3d;
+        }
+
+        .anim-spin-3d {
+            animation: spin-3d 12s linear infinite;
+        }
+
+        @keyframes spin-3d {
+            0% {
+                transform: rotateY(0deg) rotateX(10deg);
+            }
+
+            50% {
+                transform: rotateY(180deg) rotateX(-10deg) translateY(-10px);
+            }
+
+            100% {
+                transform: rotateY(360deg) rotateX(10deg);
+            }
+        }
+
+        .anim-scale-in {
+            animation: scale-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            opacity: 0;
+            transform: scale(0.8);
+        }
+
+        @keyframes scale-in {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .anim-float {
+            animation: float-y 6s ease-in-out infinite;
+        }
+
+        @keyframes float-y {
+
+            0%,
+            100% {
+                transform: translateY(0) rotateX(5deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotateX(-5deg);
+            }
+        }
+
+        .anim-pulse-glow {
+            animation: pulse-glow 2s infinite alternate;
+        }
+
+        @keyframes pulse-glow {
+            0% {
+                filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.4));
+            }
+
+            100% {
+                filter: drop-shadow(0 0 45px rgba(56, 189, 248, 1));
+                color: #ffffff;
+            }
+        }
+
+        .anim-enter {
+            animation: enter-up 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        @keyframes enter-up {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .anim-rotate-gear {
+            animation: rotate-gear 10s linear infinite;
+        }
+
+        @keyframes rotate-gear {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Data Pipeline */
+        .data-pipeline {
+            position: relative;
+            height: 2px;
+            background: rgba(56, 189, 248, 0.2);
+            overflow: hidden;
+            border-radius: 2px;
+        }
+
+        .data-packet {
+            position: absolute;
+            top: -1px;
+            left: -20%;
+            width: 50px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #38bdf8, #ffffff);
+            box-shadow: 0 0 15px #38bdf8;
+            border-radius: 2px;
+            animation: packet-travel 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes packet-travel {
+            0% {
+                left: -20%;
+            }
+
+            100% {
+                left: 120%;
+            }
+        }
+
+        /* Partículas de Fondo */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.8;
+            pointer-events: none;
+            z-index: 1;
+            animation: float-particle linear infinite;
+        }
+
+        @keyframes float-particle {
+            0% {
+                transform: translateY(110vh) translateX(0) scale(1);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-10vh) translateX(50px) scale(0.2);
+                opacity: 0;
+            }
+        }
+
+        /* =========================================
+           CONTROLES Y UI
+           ========================================= */
+        #controls {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(calc(-50% - 225px));
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(56, 189, 248, 0.5);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), inset 0 0 15px rgba(56, 189, 248, 0.2);
+            padding: 12px 30px;
+            border-radius: 100px;
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        #controls button {
+            background: none;
+            border: none;
+            color: #7dd3fc;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        #controls button:hover:not(:disabled) {
+            color: #ffffff;
+            transform: scale(1.2);
+            text-shadow: 0 0 15px #38bdf8;
+        }
+
+        #slide-indicator {
+            color: #e0f2fe;
+            font-weight: 800;
+            font-family: 'Montserrat', sans-serif;
+            min-width: 65px;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        #audio-player {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 280px;
+            opacity: 0.3;
+            transition: 0.3s;
+            z-index: 100;
+            filter: invert(1) hue-rotate(180deg) brightness(1.5);
+        }
+
+        #audio-player:hover {
+            opacity: 1;
+        }
+
+        /* Acentos UI */
+        .corner-bracket {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border: 2px solid #0ea5e9;
+            opacity: 0.6;
+            z-index: 2;
+        }
+
+        .cb-tl {
+            top: 30px;
+            left: 30px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .cb-tr {
+            top: 30px;
+            right: 30px;
+            border-left: none;
+            border-bottom: none;
+        }
+
+        .cb-bl {
+            bottom: 30px;
+            left: 30px;
+            border-right: none;
+            border-top: none;
+        }
+
+        .cb-br {
+            bottom: 30px;
+            right: 30px;
+            border-left: none;
+            border-top: none;
+        }
+
+        .terminal-text {
+            color: #a5f3fc;
+            text-shadow: 0 0 5px rgba(165, 243, 252, 0.5);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-view">
+        <div class="presentation-wrapper">
+            <div class="blueprint-grid"></div>
+            <div id="particles-container" style="position:absolute;inset:0;pointer-events:none;z-index:1;"></div>
+
+            <!-- UI Deco -->
+            <div class="corner-bracket cb-tl"></div>
+            <div class="corner-bracket cb-tr"></div>
+            <div class="corner-bracket cb-bl"></div>
+            <div class="corner-bracket cb-br"></div>
+
+            <!-- DIAPOSITIVAS (27 SLIDES) -->
+
+            <!-- Slide 0: LLM Local -->
+            <div class="slide active" id="slide-0">
+                <div class="text-center z-10 w-full max-w-4xl">
+                    <div class="relative w-64 h-64 mx-auto mb-10 anim-float">
+                        <i
+                            class="fas fa-server text-[8rem] text-cyan-400 absolute inset-0 flex items-center justify-center anim-pulse-glow icon-3d anim-spin-3d"></i>
+                        <i class="fas fa-lock text-4xl text-white absolute right-4 bottom-4 z-20"
+                            style="filter: drop-shadow(0 0 15px #ffffff);"></i>
+                    </div>
+                    <span
+                        class="text-cyan-300 font-bold tracking-[0.2em] uppercase mb-4 block text-xs anim-enter border border-cyan-500/50 bg-cyan-900/30 px-4 py-1.5 rounded-full inline-block">INIT:
+                        OFFLINE MODE</span>
+                    <h1 class="tech-title text-7xl mb-6 anim-enter" style="animation-delay: 0.15s;">LLM 100% <span
+                            class="gradient-text">Local</span></h1>
+                    <p class="text-blue-100 text-2xl font-light anim-enter" style="animation-delay: 0.3s;">Sin internet.
+                        Sin APIs. Privacidad absoluta.</p>
+                </div>
+            </div>
+
+            <!-- Slide 1: 60 Minutos -->
+            <div class="slide" id="slide-1">
+                <div class="text-center z-10 w-full max-w-4xl flex flex-col items-center">
+                    <h2 class="tech-title text-6xl mb-12 anim-enter">El Reto: <span class="text-cyan-300">60
+                            Minutos</span></h2>
+                    <div
+                        class="glass-box p-12 rounded-full border-cyan-400 shadow-[0_0_40px_rgba(34,211,238,0.2)] anim-scale-in">
+                        <i class="fas fa-stopwatch text-8xl text-white anim-pulse-glow icon-3d"></i>
+                    </div>
+                    <p class="text-cyan-100 text-2xl font-light anim-enter mt-10 max-w-2xl">
+                        Lo que antes llevaba días de peleas con la terminal, hoy lo haremos en una hora de reloj.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Slide 2: Ingeniería del Presente -->
+            <div class="slide" id="slide-2">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-6xl mb-12 text-center anim-enter">Ingeniería del <span
+                            class="gradient-text">Presente</span></h2>
+                    <div
+                        class="glass-box p-12 max-w-3xl flex items-center justify-center gap-10 anim-scale-in border-cyan-500/50">
+                        <i class="fas fa-cogs text-7xl text-cyan-400 anim-rotate-gear icon-3d"></i>
+                        <i class="fas fa-arrow-right text-4xl text-slate-400"></i>
+                        <i class="fas fa-brain text-7xl text-white anim-pulse-glow icon-3d"></i>
+                    </div>
+                    <p class="text-cyan-200 text-xl font-light mt-10 font-mono tracking-wide anim-enter">>_ Construyendo
+                        el futuro HOY.</p>
+                </div>
+            </div>
+
+            <!-- Slide 3: Agente Anti Gravity -->
+            <div class="slide" id="slide-3">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <span class="text-cyan-400 font-mono tracking-widest uppercase mb-4 text-sm anim-enter">AI
+                        Co-Pilot</span>
+                    <h2 class="tech-title text-6xl mb-10 text-center anim-enter">Agente Anti Gravity</h2>
+                    <div
+                        class="glass-box p-12 flex flex-col items-center max-w-3xl anim-scale-in border-cyan-400 shadow-[0_0_50px_rgba(34,211,238,0.3)]">
+                        <i class="fas fa-user-astronaut text-8xl text-white mb-6 icon-3d anim-float"></i>
+                        <p class="text-2xl text-cyan-100 text-center font-light">Un asistente de inteligencia artificial
+                            viviendo directamente en mi editor de código.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4: Humano al Mando -->
+            <div class="slide" id="slide-4">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-6xl mb-12 text-center anim-enter">Humano al Mando</h2>
+                    <div class="flex items-center justify-center gap-12 w-full max-w-4xl anim-scale-in">
+                        <div class="text-center">
+                            <i class="fas fa-user-tie text-7xl text-white mb-4 icon-3d anim-pulse-glow"></i>
+                            <p class="text-cyan-300 font-bold font-mono">VISIÓN & ARQUITECTURA</p>
+                        </div>
+                        <div class="w-32 h-1 bg-gradient-to-r from-white to-cyan-500"></div>
+                        <div class="text-center opacity-50">
+                            <i class="fas fa-robot text-7xl text-cyan-500 mb-4"></i>
+                            <p class="text-cyan-500 font-bold font-mono">EJECUCIÓN</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 5: Iteración Ágil -->
+            <div class="slide" id="slide-5">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-6xl mb-12 text-center anim-enter">Iteración Ágil</h2>
+                    <div class="relative w-64 h-64 anim-scale-in flex items-center justify-center">
+                        <i class="fas fa-sync text-[10rem] text-cyan-500/30 absolute anim-rotate-gear"></i>
+                        <div class="glass-box p-6 border-cyan-400 text-center z-10 bg-slate-900/80">
+                            <i class="fas fa-handshake text-5xl text-white anim-pulse-glow"></i>
+                            <p class="text-cyan-200 text-sm mt-2 font-bold">Trabajo en Equipo</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 6: Privacidad Absoluta -->
+            <div class="slide" id="slide-6">
+                <div class="text-center w-full max-w-4xl">
+                    <div class="relative w-48 h-48 mx-auto mb-8 anim-scale-in text-cyan-400">
+                        <i class="fas fa-shield-halved text-[8rem] absolute inset-0 flex items-center justify-center anim-pulse-glow icon-3d"
+                            style="filter: drop-shadow(0 0 30px #22d3ee);"></i>
+                    </div>
+                    <h2 class="tech-title text-7xl mb-6 anim-enter text-white">Privacidad <span
+                            class="gradient-text">Absoluta</span></h2>
+                    <p class="text-cyan-100 text-2xl font-light anim-enter">Ningún dato sale a servidores de terceros.
+                        Todo ocurre en nuestro hardware.</p>
+                </div>
+            </div>
+
+            <!-- Slide 7: Arquitectura de 3 Capas -->
+            <div class="slide" id="slide-7">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-6xl mb-12 text-center anim-enter">Arquitectura <span
+                            class="text-cyan-400">3 Capas</span></h2>
+                    <div class="flex flex-col gap-4 w-full max-w-xl anim-scale-in font-mono">
+                        <div
+                            class="glass-box p-4 border-t-4 border-cyan-300 text-center bg-slate-800/80 transform hover:-translate-y-2 transition">
+                            <h3 class="text-white font-bold text-xl">3. UI (OpenWebUI)</h3>
+                        </div>
+                        <div
+                            class="glass-box p-4 border-l-4 border-cyan-500 text-center bg-slate-900/80 transform hover:-translate-y-2 transition">
+                            <h3 class="text-cyan-200 font-bold text-xl">2. Motor (Ollama)</h3>
+                        </div>
+                        <div
+                            class="glass-box p-4 border-b-4 border-blue-600 text-center bg-slate-950/80 transform hover:-translate-y-2 transition">
+                            <h3 class="text-blue-400 font-bold text-xl">1. Hardware (GPU/CUDA)</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 8: Capa 1: Ollama -->
+            <div class="slide" id="slide-8">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-6xl mb-10 text-center anim-enter">Capa 1: Motor Ollama</h2>
+                    <div
+                        class="glass-box p-12 max-w-3xl w-full flex items-center gap-8 border-cyan-500/50 anim-scale-in shadow-[0_0_35px_rgba(34,211,238,0.15)]">
+                        <i class="fas fa-microchip text-7xl text-cyan-300 anim-pulse-glow icon-3d"></i>
+                        <div class="text-left">
+                            <h3 class="text-3xl font-black text-white mb-2">Backend de Inferencia</h3>
+                            <p class="text-cyan-100 font-light">Se comunica directamente con el hardware usando los
+                                drivers CUDA de NVIDIA.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 9: El Traductor Simultáneo -->
+            <div class="slide" id="slide-9">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-6xl mb-10 text-center anim-enter">El Traductor Simultáneo</h2>
+                    <div class="glass-box p-8 max-w-4xl w-full flex items-center gap-6 anim-scale-in border-cyan-400">
+                        <div class="text-center"><i class="fas fa-brain text-5xl text-purple-400 mb-2"></i><br><span
+                                class="text-xs font-mono">LLM Math</span></div>
+                        <div class="data-pipeline flex-1">
+                            <div class="data-packet"></div>
+                        </div>
+                        <div class="glass-box px-6 py-3 border-cyan-300 text-white font-bold bg-cyan-900/50">OLLAMA
+                        </div>
+                        <div class="data-pipeline flex-1">
+                            <div class="data-packet" style="animation-delay: 0.5s;"></div>
+                        </div>
+                        <div class="text-center"><i class="fas fa-video text-5xl text-green-400 mb-2"></i><br><span
+                                class="text-xs font-mono">GPU Hardware</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 10: Potencia Bruta (Tensores) -->
+            <div class="slide" id="slide-10">
+                <div class="text-center w-full max-w-4xl flex flex-col items-center">
+                    <h2 class="tech-title text-6xl mb-12 anim-enter">Potencia Bruta</h2>
+                    <div class="relative w-48 h-48 anim-float anim-scale-in">
+                        <i class="fas fa-bolt text-[6rem] text-yellow-400 absolute top-0 left-0 z-20 anim-pulse-glow"
+                            style="filter: drop-shadow(0 0 20px #facc15);"></i>
+                        <i
+                            class="fas fa-microchip text-[8rem] text-slate-300 absolute inset-0 flex items-center justify-center icon-3d z-10"></i>
+                    </div>
+                    <p class="text-cyan-100 text-2xl font-light anim-enter mt-6">Resolviendo ecuaciones tensoriales a
+                        velocidad extrema para generar cada palabra.</p>
+                </div>
+            </div>
+
+            <!-- Slide 11: Capa 2: OpenWebUI -->
+            <div class="slide" id="slide-11">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-6xl mb-10 text-center anim-enter">Capa 2: OpenWebUI</h2>
+                    <div
+                        class="glass-box p-10 max-w-3xl w-full border-cyan-400 anim-scale-in shadow-[0_0_40px_rgba(34,211,238,0.2)]">
+                        <div class="border-b border-cyan-500/30 pb-4 mb-6 flex gap-2">
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                        </div>
+                        <i
+                            class="fas fa-window-maximize text-6xl text-cyan-300 mb-6 block text-center anim-pulse-glow"></i>
+                        <p class="text-xl text-white text-center font-light">Una interfaz gráfica web profesional
+                            montada sobre nuestro motor invisible.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 12: Experiencia ChatGPT Local -->
+            <div class="slide" id="slide-12">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-6xl mb-12 text-center anim-enter">Experiencia Familiar</h2>
+                    <div class="flex flex-col gap-4 w-full max-w-2xl anim-scale-in">
+                        <div
+                            class="glass-box p-4 rounded-2xl rounded-tl-none border-cyan-500 bg-cyan-900/40 w-3/4 self-start">
+                            <p class="text-cyan-100">Hola, ¿puedes resumir este documento?</p>
+                        </div>
+                        <div
+                            class="glass-box p-4 rounded-2xl rounded-tr-none border-blue-400 bg-blue-900/40 w-3/4 self-end text-right">
+                            <p class="text-white">Claro, procesando en local... ⚡</p>
+                        </div>
+                    </div>
+                    <p class="text-cyan-300 font-mono text-sm mt-8 anim-enter">Idéntico a ChatGPT, pero 100% en tu red
+                        local.</p>
+                </div>
+            </div>
+
+            <!-- Slide 13: Capa 3: Docker & Contenedores -->
+            <div class="slide" id="slide-13">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-6xl mb-10 text-center anim-enter">Capa 3: Docker</h2>
+                    <div
+                        class="glass-box p-12 max-w-3xl text-center anim-scale-in border-cyan-400 shadow-[0_0_35px_rgba(34,211,238,0.2)]">
+                        <i class="fab fa-docker text-8xl text-blue-400 mb-6 icon-3d anim-float"></i>
+                        <p class="text-xl text-white font-light">Entorno reproducible mediante Docker Compose. Sin
+                            ensuciar el sistema operativo con dependencias basura.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 14: Cajas de Cristal Herméticas -->
+            <div class="slide" id="slide-14">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-6xl mb-12 text-center anim-enter">Cajas Herméticas</h2>
+                    <div class="flex gap-8 w-full max-w-4xl justify-center anim-scale-in">
+                        <div
+                            class="glass-box p-8 w-64 h-64 flex flex-col items-center justify-center border-cyan-300 bg-cyan-900/20">
+                            <i class="fas fa-box text-5xl text-cyan-400 mb-4"></i>
+                            <span class="font-bold text-white">Contenedor Ollama</span>
+                        </div>
+                        <div
+                            class="glass-box p-8 w-64 h-64 flex flex-col items-center justify-center border-cyan-300 bg-cyan-900/20">
+                            <i class="fas fa-box text-5xl text-cyan-400 mb-4"></i>
+                            <span class="font-bold text-white">Contenedor UI</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 15: GPU Pass-through -->
+            <div class="slide" id="slide-15">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-6xl mb-10 text-center anim-enter">GPU Pass-through</h2>
+                    <div class="relative w-full max-w-3xl h-64 flex items-center justify-center anim-scale-in">
+                        <div
+                            class="glass-box w-64 h-full border-cyan-500 bg-cyan-900/30 flex items-center justify-center z-10">
+                            <i class="fab fa-docker text-6xl text-white"></i>
+                        </div>
+                        <div class="h-2 w-48 bg-yellow-400 relative z-20 shadow-[0_0_15px_#facc15] anim-pulse-glow">
+                            <i class="fas fa-caret-right text-4xl text-yellow-400 absolute -right-4 -top-3"></i>
+                        </div>
+                        <div
+                            class="glass-box w-64 h-full border-green-500 bg-green-900/30 flex items-center justify-center z-10">
+                            <i class="fas fa-microchip text-6xl text-green-400"></i>
+                        </div>
+                    </div>
+                    <p class="text-cyan-200 mt-6 font-light">Perforando la caja de cristal para acceso directo y máximo
+                        rendimiento.</p>
+                </div>
+            </div>
+
+            <!-- Slide 16: Quedan 59 Minutos -->
+            <div class="slide" id="slide-16">
+                <div class="text-center w-full max-w-4xl">
+                    <i
+                        class="fas fa-hourglass-half text-[8rem] text-cyan-400 mb-8 anim-pulse-glow icon-3d anim-float"></i>
+                    <h2 class="tech-title text-7xl mb-4 anim-enter">El tiempo corre</h2>
+                    <div class="text-6xl font-mono text-white tracking-widest font-black bg-slate-900/50 inline-block px-8 py-4 rounded-xl border border-cyan-500/40 anim-scale-in"
+                        style="box-shadow: inset 0 0 20px rgba(34,211,238,0.3);">
+                        00:59:00
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 17: El Primer Órdago -->
+            <div class="slide" id="slide-17">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-6xl mb-10 text-center anim-enter">El Primer Órdago</h2>
+                    <div
+                        class="glass-box p-10 max-w-3xl w-full border-cyan-400/80 shadow-[0_0_30px_rgba(34,211,238,0.2)]">
+                        <div class="text-left font-mono text-lg space-y-2">
+                            <p class="text-cyan-400">USER ></p>
+                            <p class="text-white terminal-text">"Créame un documento con los principales modelos open
+                                source en Hugging Face y dime sus características."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 18: Pura Magia IA -->
+            <div class="slide" id="slide-18">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-7xl mb-10 text-center anim-enter">Pura <span
+                            class="gradient-text">Magia</span></h2>
+                    <div
+                        class="glass-box p-12 rounded-full border-cyan-400 shadow-[0_0_50px_rgba(34,211,238,0.4)] anim-scale-in">
+                        <i class="fas fa-wand-magic-sparkles text-8xl text-white anim-pulse-glow icon-3d"></i>
+                    </div>
+                    <p class="text-cyan-100 text-xl font-light anim-enter mt-8">Búsqueda, procesamiento y generación de
+                        un archivo Markdown perfecto en segundos.</p>
+                </div>
+            </div>
+
+            <!-- Slide 19: Open Source vs Open Weights -->
+            <div class="slide" id="slide-19">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-6xl mb-12 text-center anim-enter">Baño de Realidad</h2>
+                    <div class="flex items-center justify-center gap-12 w-full max-w-4xl anim-scale-in">
+                        <div class="text-center opacity-40">
+                            <i class="fas fa-code-branch text-6xl text-slate-400 mb-4"></i>
+                            <p class="text-slate-300 font-bold">Open Source Real</p>
+                            <p class="text-xs text-red-400 mt-2">Casi extinto</p>
+                        </div>
+                        <i class="fas fa-times text-4xl text-cyan-500"></i>
+                        <div class="text-center">
+                            <i class="fas fa-weight-hanging text-7xl text-cyan-300 mb-4 anim-pulse-glow icon-3d"></i>
+                            <p class="text-white font-bold text-xl">Open Weights</p>
+                            <p class="text-xs text-cyan-400 mt-2">Llama, Gemma, Qwen</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 20: Evolución de los Modelos -->
+            <div class="slide" id="slide-20">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-6xl mb-10 text-center anim-enter">La Evolución</h2>
+                    <div class="glass-box p-10 max-w-3xl w-full border-cyan-400 flex items-center gap-8 anim-scale-in">
+                        <i class="fas fa-chart-line text-7xl text-cyan-400 anim-float"></i>
+                        <p class="text-xl text-cyan-100 font-light">La industria ha cambiado. Hoy las grandes empresas
+                            liberan los 'pesos' entrenados, pero no todo el código fuente o los datos de entrenamiento.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 21: Los Titanes Actuales -->
+            <div class="slide" id="slide-21">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-6xl mb-12 text-center anim-enter">Los Titanes</h2>
+                    <div class="grid grid-cols-2 gap-6 w-full max-w-4xl">
+                        <div class="glass-box p-6 text-center border-blue-500/50 anim-scale-in">
+                            <h3 class="text-2xl font-bold text-white">Llama 3.2</h3>
+                            <p class="text-sm text-cyan-200 mt-1">Meta</p>
+                        </div>
+                        <div class="glass-box p-6 text-center border-green-500/50 anim-scale-in"
+                            style="animation-delay: 0.1s;">
+                            <h3 class="text-2xl font-bold text-white">Gemma 2</h3>
+                            <p class="text-sm text-cyan-200 mt-1">Google</p>
+                        </div>
+                        <div class="glass-box p-6 text-center border-purple-500/50 anim-scale-in"
+                            style="animation-delay: 0.2s;">
+                            <h3 class="text-2xl font-bold text-white">DeepSeek R1</h3>
+                            <p class="text-sm text-cyan-200 mt-1">Razonamiento Analítico</p>
+                        </div>
+                        <div class="glass-box p-6 text-center border-red-500/50 anim-scale-in"
+                            style="animation-delay: 0.3s;">
+                            <h3 class="text-2xl font-bold text-white">Qwen 2.5</h3>
+                            <p class="text-sm text-cyan-200 mt-1">Alibaba</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 22: ¿Qué puedo correr? -->
+            <div class="slide" id="slide-22">
+                <div class="text-center w-full max-w-4xl">
+                    <div class="relative w-48 h-48 mx-auto mb-8 anim-scale-in text-red-400">
+                        <i class="fas fa-bomb text-[8rem] absolute inset-0 flex items-center justify-center anim-pulse-glow icon-3d"
+                            style="filter: drop-shadow(0 0 30px #f87171);"></i>
+                    </div>
+                    <h2 class="tech-title text-6xl mb-6 anim-enter text-white">La gran pregunta</h2>
+                    <p class="text-cyan-200 text-3xl font-light anim-enter">¿Qué puedo correr yo en mi máquina sin que
+                        explote?</p>
+                </div>
+            </div>
+
+            <!-- Slide 23: Identificando Hardware -->
+            <div class="slide" id="slide-23">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-6xl mb-10 text-center anim-enter">Identificando Hardware</h2>
+                    <div
+                        class="glass-box p-12 flex flex-col items-center max-w-3xl anim-scale-in border-cyan-400 shadow-[0_0_40px_rgba(34,211,238,0.25)]">
+                        <i class="fas fa-magnifying-glass-chart text-7xl text-cyan-300 mb-6 icon-3d anim-float"></i>
+                        <p class="text-xl text-cyan-100 text-center font-mono">Le pido al agente que detecte mi gráfica
+                            y filtre los modelos compatibles.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 24: Ejecutando nvidia-smi -->
+            <div class="slide" id="slide-24">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-6xl mb-10 text-center anim-enter">Comando del Sistema</h2>
+                    <div
+                        class="glass-box p-8 max-w-2xl w-full border-cyan-500 bg-slate-950 shadow-[0_0_30px_rgba(34,211,238,0.3)] relative overflow-hidden anim-scale-in">
+                        <div class="text-left font-mono text-sm space-y-3">
+                            <p class="text-slate-400">C:\Users\Dev></p>
+                            <p class="text-white terminal-text text-xl">> nvidia-smi</p>
+                            <p class="text-cyan-500 mt-4">Ejecutando diagnóstico de hardware GPU...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 25: RTX 3060 Ti (8GB VRAM) -->
+            <div class="slide" id="slide-25">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-6xl mb-10 text-center anim-enter">La Guerrera</h2>
+                    <div
+                        class="glass-box p-10 flex items-center justify-center gap-10 w-full max-w-3xl border-green-500/50 anim-scale-in shadow-[0_0_40px_rgba(34,197,94,0.2)]">
+                        <i class="fas fa-microchip text-8xl text-green-400 icon-3d anim-pulse-glow"></i>
+                        <div class="text-left font-mono">
+                            <h3 class="text-3xl font-bold text-white mb-2">NVIDIA RTX 3060 Ti</h3>
+                            <p
+                                class="text-xl text-green-300 border border-green-500/50 inline-block px-3 py-1 rounded bg-green-950/50">
+                                8 GB VRAM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 26: 7.5 GB Libres -->
+            <div class="slide" id="slide-26">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-6xl mb-12 text-center anim-enter">Memoria Disponible</h2>
+                    <div class="glass-box p-10 max-w-3xl w-full border-cyan-400 text-center anim-scale-in">
+                        <div class="flex justify-between font-mono text-sm mb-2 text-cyan-200">
+                            <span>0 GB</span>
+                            <span>Windows OS (0.5 GB)</span>
+                            <span class="text-white font-bold">7.5 GB Libres</span>
+                            <span>8 GB</span>
+                        </div>
+                        <div class="w-full bg-slate-800 h-6 rounded-full overflow-hidden flex">
+                            <div class="bg-red-500 h-full w-[6%]"></div>
+                            <div class="bg-cyan-400 h-full w-[94%] animate-pulse" style="box-shadow: 0 0 15px #22d3ee;">
+                            </div>
+                        </div>
+                        <p class="text-cyan-100 mt-6 font-light">Ese es nuestro límite estricto para cargar el cerebro
+                            de la IA.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Panel de Guion Derecho -->
+        <div id="script-panel">
+            <!-- Inyectado por JS -->
+        </div>
+    </div>
+
+    <!-- Controles -->
+    <div id="controls">
+        <span id="slide-indicator">1 / 27</span>
+    </div>
+
+    <!-- Reproductor de Audio -->
+    <audio id="audio-player" controls>
+        <source src="1.mp3" type="audio/wav">
+        Tu navegador no soporta el audio.
+    </audio>
+
+    <script>
+        // --- DATA DEL GUION Mapeada ---
+        const scriptData = [
+            { title: "01. LLM 100% Local", text: "En el proyecto de hoy voy a desplegar un modelo de inteligencia artificial, un LLM, 100% en local, en mi propio ordenador, usando mi propia tarjeta gráfica, sin depender de internet, sin pagar APIs y sin que nadie espie mis datos." },
+            { title: "02. El Reto: 60 Minutos", text: "Y lo vamos a intentar crear en exactamente una hora, 60 minutos de reloj para un reto que, hasta hace nada, me habría llevado un día entero de dolores de cabeza, de pelearme con la terminal y de buscar en foros oscuros de internet." },
+            { title: "03. Ingeniería del Presente", text: "Ya sabéis cómo funciona esto. El objetivo de este canal es conocer la ingeniería del presente para poder construir el futuro utilizando inteligencia artificial. Y hoy el presente nos exige correr." },
+            { title: "04. Agente Anti Gravity", text: "Y para añadirle picante al asunto, no lo voy a hacer yo tecleando como un loco. Lo voy a hacer trabajando codo con codo con mi nuevo mejor amigo, Anti Gravity, un agente de inteligencia artificial que vive en mi editor de código." },
+            { title: "05. Humano al Mando", text: "Pero no os confundáis, aquí el humano sigue al mando. Yo pongo la visión, el concepto y la arquitectura inicial sobre la mesa." },
+            { title: "06. Iteración Ágil", text: "A partir de ahí, entramos en un ciclo de iteración ágil con la IA. Ella analiza mi propuesta, me sugiere optimizaciones brutales y yo las adapto a mi entorno local. Es un trabajo en equipo continuo." },
+            { title: "07. Privacidad Absoluta", text: "Para que os pongáis en contexto, desplegar un modelo de inteligencia artificial en local significa que absolutamente ningún dato sale de nuestro ordenador a servidores de Google o Microsoft. Todo ocurre dentro de nuestros servidores." },
+            { title: "08. Arquitectura de 3 Capas", text: "La arquitectura técnica que vamos a construir se compone de tres capas principales." },
+            { title: "09. Capa 1: Motor Ollama", text: "Primero, utilizaremos el motor de inferencia de OYAMA, que actúa como el backend encargado de comunicarse directamente con el hardware de nuestra tarjeta gráfica mediante los drivers CUDA de NVIDIA." },
+            { title: "10. El Traductor Simultáneo", text: "Para que nos entendamos, OYAMA es como el traductor simultáneo entre el cerebro matemático del modelo de lenguaje y nuestra tarjeta de vídeo." },
+            { title: "11. Potencia Bruta (Tensores)", text: "Se asegura de que la tarjeta gráfica use toda su potencia bruta para resolver las ecuaciones matemáticas ultra rápidas, tensores, que necesita la IA para generar cada palabra." },
+            { title: "12. Capa 2: OpenWebUI", text: "Por encima de este backend o motor invisible, montaremos una interfaz gráfica web profesional usando OpenWebUI." },
+            { title: "13. Experiencia ChatGPT Local", text: "Básicamente, le vamos a poner una cara bonita al sistema para tener una experiencia idéntica a la página web de chat GPT, pero corriendo 100% en nuestra red local." },
+            { title: "14. Capa 3: Docker & Contenedores", text: "Y para que todo este entorno sea reproducible y no ensucie nuestro sistema operativo con instalaciones raras, librerías basura y conflictos de Python, vamos a encapsular tanto OYAMA como la interfaz web dentro de contenedores Docker mediante un archivo Docker Compose." },
+            { title: "15. Cajas de Cristal Herméticas", text: "Imagina Docker como cajas de cristal herméticas. Los programas viven dentro de ellas y no pueden romper nada fuera de su caja." },
+            { title: "16. GPU Pass-through", text: "El único truco técnico avanzado aquí será hacer un pass-through de la GPU. Esto es, hacerle un agujero a la caja de cristal para que el motor de la IA pueda tocar directamente nuestra tarjeta gráfica física, saltándose las barreras de seguridad, pero obteniendo el máximo rendimiento." },
+            { title: "17. Quedan 59 Minutos", text: "El tiempo corre. Quedan 59 minutos." },
+            { title: "18. El Primer Órdago", text: "Lo primero que hago es abrir AntiGravity y le lanzo el primer órdago. Le digo, créame un documento con los principales modelos open source que hay ahora mismo en Hugging Face y dime sus características." },
+            { title: "19. Pura Magia IA", text: "Esto que estáis viendo en pantalla es pura magia. En cuestión de segundos, el agente se pone a buscar en internet, procesa la información y me escupe un archivo marcado un perfecto." },
+            { title: "20. Open Source vs Open Weights", text: "Y aquí me da la primera bofetada de realidad técnica. Me aclara que hoy en día casi no hay modelos open source reales, sino open weights, como Yama, Gema o Quen." },
+            { title: "21. Evolución de los Modelos", text: "Tiene su lógica. Hace años sí que llegué a trabajar con un modelo open source de Yama, pero a día de hoy estos modelos han evolucionado y parece que solo tenemos sus pesos." },
+            { title: "22. Los Titanes Actuales", text: "Me hace una tabla comparativa brutal. Me pone a los titanes, MetaYama 3.2, Google Gema 2, el famosísimo DeepSic R1 con su razonamiento analítico y Quen 2.5." },
+            { title: "23. ¿Qué puedo correr?", text: "Pero claro, tener una lista está muy bien. La pregunta es, ¿qué puedo correr yo en mi máquina sin que explote?" },
+            { title: "24. Identificando Hardware", text: "Le digo a AntiGravity. Identifica qué tarjeta gráfica tengo y fíltame los modelos." },
+            { title: "25. Ejecutando nvidia-smi", text: "El agente, ni corto ni perezoso, ejecuta un comando en mi terminal, el clásico Nvidia guión SMI. Mirad lo que sale." },
+            { title: "26. RTX 3060 Ti (8GB VRAM)", text: "Descubre que tengo una humilde pero guerrera Nvidia RTX 3060 Ti con 8 GB de VRAM." },
+            { title: "27. 7.5 GB Libres", text: "Y de esos 8 GB, Windows ya se está comiendo un pico, así que me quedan unos 7,5 GB libres." }
+        ];
+
+        let currentSlide = 0;
+        const totalSlides = 27;
+        const slides = document.querySelectorAll('.slide');
+        const scriptPanel = document.getElementById('script-panel');
+        const slideIndicator = document.getElementById('slide-indicator');
+        const audioPlayer = document.getElementById('audio-player');
+
+        // Timestamps en segundos basados en el guion proporcionado
+        const slideTimestamps = [
+            0.0,    // 01
+            16.82,  // 02
+            31.74,  // 03
+            44.14,  // 04
+            57.90,  // 05
+            65.38,  // 06
+            78.64,  // 07
+            92.28,  // 08
+            96.42,  // 09
+            109.14, // 10
+            117.14, // 11
+            128.80, // 12
+            136.34, // 13
+            146.82, // 14
+            163.18, // 15
+            171.02, // 16
+            188.38, // 17
+            192.58, // 18
+            205.06, // 19
+            215.90, // 20
+            227.14, // 21
+            237.34, // 22
+            250.68, // 23
+            257.80, // 24
+            263.92, // 25
+            273.48, // 26
+            281.24  // 27
+        ];
+
+        // Partículas Blueprint
+        const particlesContainer = document.getElementById('particles-container');
+        (function createParticles() {
+            const colors = ['#38bdf8', '#22d3ee', '#ffffff', '#818cf8'];
+            for (let i = 0; i < 35; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.style.left = Math.random() * 100 + '%';
+                const size = (Math.random() * 3 + 1) + 'px';
+                p.style.width = size;
+                p.style.height = size;
+                p.style.animationDuration = (Math.random() * 25 + 15) + 's';
+                p.style.animationDelay = (Math.random() * 10) + 's';
+                p.style.background = colors[Math.floor(Math.random() * colors.length)];
+                p.style.boxShadow = `0 0 8px ${colors[Math.floor(Math.random() * colors.length)]}`;
+                particlesContainer.appendChild(p);
+            }
+        })();
+
+        function updateSlide(index) {
+            slides.forEach((s, i) => {
+                s.classList.remove('active');
+                if (i === index) {
+                    s.classList.add('active');
+                    // Reiniciar animaciones CSS
+                    s.querySelectorAll('.anim-enter, .anim-scale-in').forEach(el => {
+                        el.style.animation = 'none';
+                        el.offsetHeight;
+                        el.style.animation = null;
+                    });
+                }
+            });
+
+            const data = scriptData[index];
+            scriptPanel.innerHTML = `
+                <h2><i class="fas fa-terminal mr-3 text-cyan-400"></i>${data.title}</h2>
+                <div class="active-script transition-all duration-500 ease-in-out mt-4 anim-enter">
+                    ${data.text}
+                </div>
+                <div class="mt-8 pt-4 border-t border-cyan-800/50">
+                    <p class="text-[10px] font-mono text-cyan-600">SYS_THREAD: 0x${Math.floor(Math.random() * 16777215).toString(16).toUpperCase().padStart(6, '0')}</p>
+                    <p class="text-[10px] font-mono text-slate-400 mt-1">NODE_RENDER: ${index + 1}/${totalSlides}</p>
+                    <p class="text-[10px] font-mono text-cyan-700 mt-1">STATUS: ONLINE</p>
+                </div>
+            `;
+
+            // Auto-scroll del panel
+            scriptPanel.scrollTop = scriptPanel.scrollHeight;
+            slideIndicator.textContent = `${index + 1} / ${totalSlides}`;
+        }
+
+        // Sincronización Audio-Slides
+        audioPlayer.addEventListener('timeupdate', () => {
+            const currentTime = audioPlayer.currentTime;
+            let activeIndex = 0;
+            for (let i = 0; i < slideTimestamps.length; i++) {
+                if (currentTime >= slideTimestamps[i]) {
+                    activeIndex = i;
+                } else {
+                    break;
+                }
+            }
+            if (activeIndex !== currentSlide) {
+                currentSlide = activeIndex;
+                updateSlide(currentSlide);
+            }
+        });
+
+        // Controles de teclado
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                if (currentSlide < totalSlides - 1) {
+                    audioPlayer.currentTime = slideTimestamps[currentSlide + 1];
+                }
+            }
+            if (e.key === 'ArrowLeft') {
+                if (currentSlide > 0) {
+                    e.preventDefault();
+                    audioPlayer.currentTime = slideTimestamps[currentSlide - 1];
+                }
+            }
+            if (e.key === ' ') {
+                e.preventDefault();
+                if (audioPlayer.paused) {
+                    audioPlayer.play();
+                } else {
+                    audioPlayer.pause();
+                }
+            }
+        });
+
+        // Init
+        updateSlide(0);
+    </script>
+</body>
+
+</html>

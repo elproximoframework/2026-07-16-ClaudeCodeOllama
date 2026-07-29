@@ -1,0 +1,647 @@
+{
+  "segments": [
+    {
+      "id": 0,
+      "start": 0.0,
+      "end": 3.44,
+      "text": "¡Arrancamos el cronómetro! Tres horas por delante."
+    },
+    {
+      "id": 1,
+      "start": 3.44,
+      "end": 5.84,
+      "text": "Lo primero es meterse al barro."
+    },
+    {
+      "id": 2,
+      "start": 5.84,
+      "end": 11.36,
+      "text": "Le pido a Antigravity que compruebe la VRAM de mi gráfica y levante un docker"
+    },
+    {
+      "id": 3,
+      "start": 11.36,
+      "end": 14.68,
+      "text": "con OYAMA que habíamos creado en el anterior proyecto."
+    },
+    {
+      "id": 4,
+      "start": 14.68,
+      "end": 17.16,
+      "text": "Os dejo una descripción en el enlace del vídeo."
+    },
+    {
+      "id": 5,
+      "start": 17.16,
+      "end": 21.76,
+      "text": "Parece que lo hace rapidísimo. Me dice que tengo la VRAM libre,"
+    },
+    {
+      "id": 6,
+      "start": 21.76,
+      "end": 23.88,
+      "text": "solo un giga en uso por Windows."
+    },
+    {
+      "id": 7,
+      "start": 23.88,
+      "end": 25.64,
+      "text": "Levante al contenedor."
+    },
+    {
+      "id": 8,
+      "start": 25.76,
+      "end": 26.84,
+      "text": "Entro a la interfaz."
+    },
+    {
+      "id": 9,
+      "start": 26.84,
+      "end": 33.16,
+      "text": "Le hago una pregunta al modelo Qen 2,5 de 7 billones de parámetros y ¡pumba!"
+    },
+    {
+      "id": 10,
+      "start": 33.16,
+      "end": 35.96,
+      "text": "CUDA out of memory."
+    },
+    {
+      "id": 11,
+      "start": 35.96,
+      "end": 37.64,
+      "text": "El servidor crasea."
+    },
+    {
+      "id": 12,
+      "start": 37.64,
+      "end": 40.24,
+      "text": "Vuelvo a mirar la VRAM."
+    },
+    {
+      "id": 13,
+      "start": 40.24,
+      "end": 43.24,
+      "text": "Resulta que Windows, en su infinita sabiduría,"
+    },
+    {
+      "id": 14,
+      "start": 43.24,
+      "end": 47.28,
+      "text": "me había fragmentado la memoria de vídeo porque tenía abiertos en segundo plano"
+    },
+    {
+      "id": 15,
+      "start": 47.28,
+      "end": 53.92,
+      "text": "como 8Paint, la aplicación de fotos y el Clipchamp chupando RAM como si no hubiera un mañana."
+    },
+    {
+      "id": 16,
+      "start": 54.32,
+      "end": 60.6,
+      "text": "Mato todos los procesos, reinicio el contenedor y por fin el modelo de 7B responde."
+    },
+    {
+      "id": 17,
+      "start": 60.6,
+      "end": 63.4,
+      "text": "Es el momento de conectar Cloud Code."
+    },
+    {
+      "id": 18,
+      "start": 63.4,
+      "end": 67.44,
+      "text": "Le digo a Antigravity que configure las variables de entorno en Windows"
+    },
+    {
+      "id": 19,
+      "start": 67.44,
+      "end": 70.16,
+      "text": "para que Cloud apunte a nuestro OYAMA local."
+    },
+    {
+      "id": 20,
+      "start": 70.16,
+      "end": 72.92,
+      "text": "Lanzamos un simple diola y..."
+    },
+    {
+      "id": 21,
+      "start": 72.92,
+      "end": 75.04,
+      "text": "Error de conexión."
+    },
+    {
+      "id": 22,
+      "start": 75.04,
+      "end": 79.52,
+      "text": "E-C-O-N-N-R-E-S-E-T."
+    },
+    {
+      "id": 23,
+      "start": 79.76,
+      "end": 85.76,
+      "text": "Resulta que Cloud Code intenta conectarse usando el protocolo HTTP-2,"
+    },
+    {
+      "id": 24,
+      "start": 85.76,
+      "end": 93.28,
+      "text": "pero nuestro humilde OYAMA en Docker solo habla HTTP-1.1 en texto plano."
+    },
+    {
+      "id": 25,
+      "start": 93.28,
+      "end": 96.4,
+      "text": "Antigravity lo soluciona inyectando una variable de entorno"
+    },
+    {
+      "id": 26,
+      "start": 96.4,
+      "end": 101.0,
+      "text": "para forzar el HTTP-1.1."
+    },
+    {
+      "id": 27,
+      "start": 101.0,
+      "end": 102.24,
+      "text": "Volvemos a probar."
+    },
+    {
+      "id": 28,
+      "start": 102.24,
+      "end": 103.6,
+      "text": "Nuevo error."
+    },
+    {
+      "id": 29,
+      "start": 103.64,
+      "end": 110.72,
+      "text": "Cloud Code se queja de que el modelo cloud-opus-4-8 no existe."
+    },
+    {
+      "id": 30,
+      "start": 110.72,
+      "end": 116.48,
+      "text": "Claro, el CLI de Anthropic tiene los nombres de sus modelos jarcodeados."
+    },
+    {
+      "id": 31,
+      "start": 116.48,
+      "end": 118.4,
+      "text": "No acepta que le pidas un quen."
+    },
+    {
+      "id": 32,
+      "start": 118.4,
+      "end": 119.48,
+      "text": "La solución?"
+    },
+    {
+      "id": 33,
+      "start": 119.48,
+      "end": 121.0,
+      "text": "Magia pura."
+    },
+    {
+      "id": 34,
+      "start": 121.0,
+      "end": 124.12,
+      "text": "Creamos un model file en OYAMA y hacemos un alias."
+    },
+    {
+      "id": 35,
+      "start": 124.12,
+      "end": 128.2,
+      "text": "Básicamente le ponemos una careta de Cloud a nuestro quen local."
+    },
+    {
+      "id": 36,
+      "start": 128.2,
+      "end": 129.8,
+      "text": "Lanzamos la prueba."
+    },
+    {
+      "id": 37,
+      "start": 129.8,
+      "end": 133.4,
+      "text": "Cloud Code se conecta a nuestro quen de 7B local."
+    },
+    {
+      "id": 38,
+      "start": 133.48,
+      "end": 137.2,
+      "text": "Le pide que busque en internet información sobre el vuelo 13 de la Starship"
+    },
+    {
+      "id": 39,
+      "start": 137.2,
+      "end": 140.2,
+      "text": "y decepción absoluta."
+    },
+    {
+      "id": 40,
+      "start": 140.2,
+      "end": 143.56,
+      "text": "El modelo nos devuelve un bloque de código JSON crudo"
+    },
+    {
+      "id": 41,
+      "start": 143.56,
+      "end": 145.88,
+      "text": "simulando que escribe un archivo."
+    },
+    {
+      "id": 42,
+      "start": 145.88,
+      "end": 148.88,
+      "text": "Aquí nos damos de bruces con la realidad de la ingeniería."
+    },
+    {
+      "id": 43,
+      "start": 148.88,
+      "end": 151.88,
+      "text": "Esto se llama Tool Call Adherence."
+    },
+    {
+      "id": 44,
+      "start": 151.88,
+      "end": 155.44,
+      "text": "Cloud Code inyecta un prompt de sistema gigantesco,"
+    },
+    {
+      "id": 45,
+      "start": 155.44,
+      "end": 159.04,
+      "text": "lleno de reglas estrictas en formato .xml"
+    },
+    {
+      "id": 46,
+      "start": 159.04,
+      "end": 162.4,
+      "text": "para que el modelo sepa cómo usar herramientas de la terminal."
+    },
+    {
+      "id": 47,
+      "start": 162.4,
+      "end": 164.64,
+      "text": "Un modelo de 7 billones de parámetros,"
+    },
+    {
+      "id": 48,
+      "start": 164.64,
+      "end": 167.64,
+      "text": "al ver ese bloque de texto masivo, se satura."
+    },
+    {
+      "id": 49,
+      "start": 167.64,
+      "end": 171.92,
+      "text": "Es como darle el manual de vuelo de un cohete Raptor a un estudiante de primaria."
+    },
+    {
+      "id": 50,
+      "start": 171.92,
+      "end": 175.32,
+      "text": "Entra en pánico y te devuelve una plantilla genérica."
+    },
+    {
+      "id": 51,
+      "start": 175.32,
+      "end": 177.64,
+      "text": "Esto ya lo comentamos en el anterior vídeo."
+    },
+    {
+      "id": 52,
+      "start": 177.64,
+      "end": 181.08,
+      "text": "Sabíamos que iba a ser imposible, pero había que intentarlo."
+    },
+    {
+      "id": 53,
+      "start": 181.08,
+      "end": 182.6,
+      "text": "Quedan dos horas."
+    },
+    {
+      "id": 54,
+      "start": 182.6,
+      "end": 184.48,
+      "text": "Decido subir la apuesta."
+    },
+    {
+      "id": 55,
+      "start": 184.48,
+      "end": 185.96,
+      "text": "Le digo a Antigravity."
+    },
+    {
+      "id": 56,
+      "start": 185.96,
+      "end": 187.32,
+      "text": "Mata el contenedor."
+    },
+    {
+      "id": 57,
+      "start": 187.32,
+      "end": 189.92,
+      "text": "Libera toda la VRAM."
+    },
+    {
+      "id": 58,
+      "start": 189.96,
+      "end": 195.32,
+      "text": "Vamos a descargar Qend 2.5 Coder de 14 billones de parámetros."
+    },
+    {
+      "id": 59,
+      "start": 195.32,
+      "end": 197.72,
+      "text": "Son 9 gigas de descarga."
+    },
+    {
+      "id": 60,
+      "start": 197.72,
+      "end": 200.4,
+      "text": "Mientras esperamos, le pido a Antigravity que investigue"
+    },
+    {
+      "id": 61,
+      "start": 200.4,
+      "end": 202.56,
+      "text": "qué hay de nuevo en Hanging Face."
+    },
+    {
+      "id": 62,
+      "start": 202.56,
+      "end": 205.72,
+      "text": "Descubrimos que los chinos de Moonshot AI acaban de sacar"
+    },
+    {
+      "id": 63,
+      "start": 205.72,
+      "end": 210.56,
+      "text": "Kimi-K3, un monstruo de 2,8 billones de parámetros"
+    },
+    {
+      "id": 64,
+      "start": 210.56,
+      "end": 214.76,
+      "text": "y Kimi-K2.7 Code, especializado en agentes."
+    },
+    {
+      "id": 65,
+      "start": 214.76,
+      "end": 218.24,
+      "text": "Le pido un informe técnico de hardware para correr eso en local."
+    },
+    {
+      "id": 66,
+      "start": 218.32,
+      "end": 221.2,
+      "text": "Antigravity me lo genera y me dice que necesito un clúster"
+    },
+    {
+      "id": 67,
+      "start": 221.2,
+      "end": 228.72,
+      "text": "de 64 GPUs empresariales H100 y casi un terabyte de VRAM."
+    },
+    {
+      "id": 68,
+      "start": 228.72,
+      "end": 229.92,
+      "text": "Casi nada."
+    },
+    {
+      "id": 69,
+      "start": 229.92,
+      "end": 233.96,
+      "text": "Evidentemente, descartado para mi pobre 3060Ti."
+    },
+    {
+      "id": 70,
+      "start": 233.96,
+      "end": 236.56,
+      "text": "Termina la descarga del modelo de 14B."
+    },
+    {
+      "id": 71,
+      "start": 236.56,
+      "end": 238.96,
+      "text": "Hacemos los alias, configuramos todo,"
+    },
+    {
+      "id": 72,
+      "start": 238.96,
+      "end": 242.24,
+      "text": "lanzo la misma consulta sobre la Starship a Cloud Code,"
+    },
+    {
+      "id": 73,
+      "start": 242.24,
+      "end": 246.88,
+      "text": "apuntando a nuestro 14B local y vuelve a fallar."
+    },
+    {
+      "id": 74,
+      "start": 246.88,
+      "end": 249.16,
+      "text": "Hace exactamente lo mismo."
+    },
+    {
+      "id": 75,
+      "start": 249.16,
+      "end": 252.4,
+      "text": "Devuelve un JS o N inventado."
+    },
+    {
+      "id": 76,
+      "start": 252.4,
+      "end": 254.92,
+      "text": "Me tomo un café mientras miro la pantalla."
+    },
+    {
+      "id": 77,
+      "start": 254.92,
+      "end": 256.56,
+      "text": "Queda una hora y media."
+    },
+    {
+      "id": 78,
+      "start": 256.56,
+      "end": 258.32,
+      "text": "Asumo la derrota local."
+    },
+    {
+      "id": 79,
+      "start": 258.32,
+      "end": 261.4,
+      "text": "Los modelos pequeños, por muy buenos que sean programando,"
+    },
+    {
+      "id": 80,
+      "start": 261.4,
+      "end": 264.12,
+      "text": "no tienen la capacidad cognitiva para mantener el formato"
+    },
+    {
+      "id": 81,
+      "start": 264.12,
+      "end": 268.28,
+      "text": "estricto de un agente autónomo complejo como Cloud Code."
+    },
+    {
+      "id": 82,
+      "start": 268.28,
+      "end": 271.84,
+      "text": "Necesitamos un modelo de al menos 32 o 70 billones de"
+    },
+    {
+      "id": 83,
+      "start": 271.84,
+      "end": 274.68,
+      "text": "parámetros y eso no cabe en mi gráfica."
+    },
+    {
+      "id": 84,
+      "start": 274.72,
+      "end": 277.24,
+      "text": "Para este caso, no vamos a tirar la toalla."
+    },
+    {
+      "id": 85,
+      "start": 277.24,
+      "end": 279.4,
+      "text": "Si no podemos correr el cerebro en local,"
+    },
+    {
+      "id": 86,
+      "start": 279.4,
+      "end": 283.04,
+      "text": "vamos a usar el plan B, la arquitectura de proxy."
+    },
+    {
+      "id": 87,
+      "start": 283.04,
+      "end": 285.84,
+      "text": "Le digo a AntiGravity, cierra o llama."
+    },
+    {
+      "id": 88,
+      "start": 285.84,
+      "end": 288.08,
+      "text": "Vamos a usar la API de Kimi en la nube,"
+    },
+    {
+      "id": 89,
+      "start": 288.08,
+      "end": 291.16,
+      "text": "pero sin tocar la configuración de Cloud Code."
+    },
+    {
+      "id": 90,
+      "start": 291.16,
+      "end": 293.52,
+      "text": "Aquí es donde el trabajo en equipo brilla."
+    },
+    {
+      "id": 91,
+      "start": 293.52,
+      "end": 296.16,
+      "text": "AntiGravity me guía para registrarme en la plataforma de"
+    },
+    {
+      "id": 92,
+      "start": 296.16,
+      "end": 299.8,
+      "text": "Moonshot AI y sacar una API key."
+    },
+    {
+      "id": 93,
+      "start": 299.8,
+      "end": 303.44,
+      "text": "Luego, instalamos Light LLM en local."
+    },
+    {
+      "id": 94,
+      "start": 303.44,
+      "end": 307.08,
+      "text": "Creamos un archivo de configuración para que Light LLM"
+    },
+    {
+      "id": 95,
+      "start": 307.08,
+      "end": 312.04,
+      "text": "escuche en el puerto 11434, el mismo de Ollama,"
+    },
+    {
+      "id": 96,
+      "start": 312.04,
+      "end": 316.08,
+      "text": "y mapee las peticiones de Cloud a los modelos Kimi K3 y Kimi"
+    },
+    {
+      "id": 97,
+      "start": 316.08,
+      "end": 317.76,
+      "text": "Code en la nube."
+    },
+    {
+      "id": 98,
+      "start": 317.76,
+      "end": 319.44,
+      "text": "Lanzo la consulta."
+    },
+    {
+      "id": 99,
+      "start": 319.44,
+      "end": 322.56,
+      "text": "La señal sale de Cloud Code, engañado pensando que habla con"
+    },
+    {
+      "id": 100,
+      "start": 322.56,
+      "end": 323.28,
+      "text": "Ollama."
+    },
+    {
+      "id": 101,
+      "start": 323.28,
+      "end": 327.2,
+      "text": "Entra en Light LLM, se traduce al formato de Open AI,"
+    },
+    {
+      "id": 102,
+      "start": 327.2,
+      "end": 332.24,
+      "text": "viaja a la nube de Kimi y, error, insufficient balance."
+    },
+    {
+      "id": 103,
+      "start": 332.24,
+      "end": 334.36,
+      "text": "La cuenta de Kimi está a cero."
+    },
+    {
+      "id": 104,
+      "start": 334.36,
+      "end": 336.48,
+      "text": "La cruda realidad del Cloud."
+    },
+    {
+      "id": 105,
+      "start": 336.48,
+      "end": 340.16,
+      "text": "Saco la tarjeta, recargo 10 euros a la velocidad de la luz,"
+    },
+    {
+      "id": 106,
+      "start": 340.16,
+      "end": 342.28,
+      "text": "reinicio el proxy y vuelvo a lanzar."
+    }
+  ],
+  "language": "es"
+}

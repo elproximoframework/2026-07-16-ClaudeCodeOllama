@@ -1,0 +1,575 @@
+{
+  "segments": [
+    {
+      "id": 0,
+      "start": 0.0,
+      "end": 2.0,
+      "text": "¡BOOM! ¡Funciona!"
+    },
+    {
+      "id": 1,
+      "start": 2.0,
+      "end": 4.0,
+      "text": "Química 3 analiza el prompt."
+    },
+    {
+      "id": 2,
+      "start": 4.0,
+      "end": 7.0,
+      "text": "Se da cuenta de que no sabe nada del vuelo 13 de la Starship."
+    },
+    {
+      "id": 3,
+      "start": 7.0,
+      "end": 12.0,
+      "text": "Emite una llamada a la herramienta de búsqueda web Light LLM, la traduce,"
+    },
+    {
+      "id": 4,
+      "start": 12.0,
+      "end": 15.0,
+      "text": "mi terminal ejecuta la búsqueda real en Internet,"
+    },
+    {
+      "id": 5,
+      "start": 15.0,
+      "end": 17.0,
+      "text": "le devuelve los datos a Kimi,"
+    },
+    {
+      "id": 6,
+      "start": 17.0,
+      "end": 22.0,
+      "text": "y Kimi me escupe un resumen perfecto en español sobre el amerizaje suave del Super Heavy."
+    },
+    {
+      "id": 7,
+      "start": 22.0,
+      "end": 24.0,
+      "text": "Magia pura."
+    },
+    {
+      "id": 8,
+      "start": 24.0,
+      "end": 28.0,
+      "text": "Hemos creado un Frankenstein tecnológico que funciona a la perfección."
+    },
+    {
+      "id": 9,
+      "start": 28.0,
+      "end": 30.0,
+      "text": "¡Quedan 45 minutos!"
+    },
+    {
+      "id": 10,
+      "start": 30.0,
+      "end": 32.0,
+      "text": "Es la hora del despliegue final."
+    },
+    {
+      "id": 11,
+      "start": 32.0,
+      "end": 34.0,
+      "text": "El objetivo real del video."
+    },
+    {
+      "id": 12,
+      "start": 34.0,
+      "end": 38.0,
+      "text": "Crear el pipeline automatizado para generar el curso de IA."
+    },
+    {
+      "id": 13,
+      "start": 38.0,
+      "end": 42.0,
+      "text": "Yo diseño la arquitectura de una skill personalizada para Cloud Code."
+    },
+    {
+      "id": 14,
+      "start": 42.0,
+      "end": 45.0,
+      "text": "Una skill es básicamente un conjunto de instrucciones,"
+    },
+    {
+      "id": 15,
+      "start": 45.0,
+      "end": 48.0,
+      "text": "prompts y scripts que le dan superpoderes a la gente."
+    },
+    {
+      "id": 16,
+      "start": 48.0,
+      "end": 51.0,
+      "text": "Le paso a AntiGravity mis indicaciones"
+    },
+    {
+      "id": 17,
+      "start": 51.0,
+      "end": 53.0,
+      "text": "y él me estructura todo en una carpeta"
+    },
+    {
+      "id": 18,
+      "start": 53.0,
+      "end": 59.0,
+      "text": ".agents-skills-curso-agentes-ia."
+    },
+    {
+      "id": 19,
+      "start": 59.0,
+      "end": 62.0,
+      "text": "El pipeline tiene seis pasos estrictos."
+    },
+    {
+      "id": 20,
+      "start": 62.0,
+      "end": 65.0,
+      "text": "Primero, el agente debe leer mis apuntes en Markdown"
+    },
+    {
+      "id": 21,
+      "start": 65.0,
+      "end": 70.0,
+      "text": "y generar un guión de 1500 palabras con tono de presentador carismático."
+    },
+    {
+      "id": 22,
+      "start": 70.0,
+      "end": 73.0,
+      "text": "Segundo, debe segmentar ese guión en partes pequeñas"
+    },
+    {
+      "id": 23,
+      "start": 73.0,
+      "end": 76.0,
+      "text": "cortando exactamente por los saltos de párrafo"
+    },
+    {
+      "id": 24,
+      "start": 76.0,
+      "end": 78.0,
+      "text": "para no romper las frases."
+    },
+    {
+      "id": 25,
+      "start": 78.0,
+      "end": 81.0,
+      "text": "Tercero, debe ejecutar un script de Python"
+    },
+    {
+      "id": 26,
+      "start": 81.0,
+      "end": 84.0,
+      "text": "que hemos creado para llamar a la API de 11labs"
+    },
+    {
+      "id": 27,
+      "start": 84.0,
+      "end": 87.0,
+      "text": "y generar una locución de audio hiperrealista."
+    },
+    {
+      "id": 28,
+      "start": 87.0,
+      "end": 90.0,
+      "text": "Cuarto, debe pasar ese audio por otro script de Python"
+    },
+    {
+      "id": 29,
+      "start": 90.0,
+      "end": 92.0,
+      "text": "con el modelo Whisper de OpenAI"
+    },
+    {
+      "id": 30,
+      "start": 92.0,
+      "end": 94.0,
+      "text": "para obtener una transcripción exacta"
+    },
+    {
+      "id": 31,
+      "start": 94.0,
+      "end": 97.0,
+      "text": "y un JSON con los timestamps de cada frase."
+    },
+    {
+      "id": 32,
+      "start": 97.0,
+      "end": 99.0,
+      "text": "Esto será útil para el siguiente paso."
+    },
+    {
+      "id": 33,
+      "start": 99.0,
+      "end": 105.0,
+      "text": "Quinto, debe inyectar todo esto en una plantilla HTML5"
+    },
+    {
+      "id": 34,
+      "start": 105.0,
+      "end": 108.0,
+      "text": "con CSS animado estilo Tech Blueprint,"
+    },
+    {
+      "id": 35,
+      "start": 108.0,
+      "end": 112.0,
+      "text": "fondo azul profundo, partículas y aspecto de panel de control."
+    },
+    {
+      "id": 36,
+      "start": 112.0,
+      "end": 114.0,
+      "text": "Gracias a las marcas de tiempo,"
+    },
+    {
+      "id": 37,
+      "start": 114.0,
+      "end": 118.0,
+      "text": "las diapositivas irán cambiando automáticamente durante la visualización."
+    },
+    {
+      "id": 38,
+      "start": 118.0,
+      "end": 120.0,
+      "text": "Todo esto de forma autónoma."
+    },
+    {
+      "id": 39,
+      "start": 120.0,
+      "end": 124.0,
+      "text": "Le digo a Antigravity que lance el comando a través de Cloud Code"
+    },
+    {
+      "id": 40,
+      "start": 124.0,
+      "end": 126.0,
+      "text": "usando nuestra conexión a Kimi."
+    },
+    {
+      "id": 41,
+      "start": 126.0,
+      "end": 129.0,
+      "text": "Y aquí, amigos, es donde la tensión se palpa."
+    },
+    {
+      "id": 42,
+      "start": 129.0,
+      "end": 131.0,
+      "text": "Vemos la terminal scoopir logs."
+    },
+    {
+      "id": 43,
+      "start": 131.0,
+      "end": 133.0,
+      "text": "El agente lee la skill."
+    },
+    {
+      "id": 44,
+      "start": 133.0,
+      "end": 135.0,
+      "text": "Empieza a crear la carpeta del capítulo 1."
+    },
+    {
+      "id": 45,
+      "start": 135.0,
+      "end": 137.0,
+      "text": "Genera el guión."
+    },
+    {
+      "id": 46,
+      "start": 137.0,
+      "end": 138.0,
+      "text": "Lo divide."
+    },
+    {
+      "id": 47,
+      "start": 138.0,
+      "end": 139.0,
+      "text": "Llama a 11labs."
+    },
+    {
+      "id": 48,
+      "start": 139.0,
+      "end": 143.0,
+      "text": "Veo aparecer los archivos .mpe3 en mi disco duro."
+    },
+    {
+      "id": 49,
+      "start": 143.0,
+      "end": 145.0,
+      "text": "Llama a Whisper."
+    },
+    {
+      "id": 50,
+      "start": 145.0,
+      "end": 148.0,
+      "text": "Aparecen los JS o N con los milisegundos."
+    },
+    {
+      "id": 51,
+      "start": 148.0,
+      "end": 154.0,
+      "text": "Empieza a picar el código HTML y CSS de las diapositivas."
+    },
+    {
+      "id": 52,
+      "start": 154.0,
+      "end": 156.0,
+      "text": "El reloj marca que quedan cinco minutos."
+    },
+    {
+      "id": 53,
+      "start": 156.0,
+      "end": 159.0,
+      "text": "Antigravity me confirma que la tarea ha terminado."
+    },
+    {
+      "id": 54,
+      "start": 159.0,
+      "end": 161.0,
+      "text": "El agente se apaga."
+    },
+    {
+      "id": 55,
+      "start": 161.0,
+      "end": 168.0,
+      "text": "Abro el archivo diapositivas-parte-1.html en el navegador."
+    },
+    {
+      "id": 56,
+      "start": 168.0,
+      "end": 171.0,
+      "text": "Y esto que estáis viendo en pantalla es el resultado."
+    },
+    {
+      "id": 57,
+      "start": 171.0,
+      "end": 174.0,
+      "text": "El fondo azul con la cuadrícula técnica se mueve."
+    },
+    {
+      "id": 58,
+      "start": 174.0,
+      "end": 176.0,
+      "text": "El reproductor de audio está integrado."
+    },
+    {
+      "id": 59,
+      "start": 176.0,
+      "end": 179.0,
+      "text": "Le doy al play y la voz sintética empieza a hablar"
+    },
+    {
+      "id": 60,
+      "start": 179.0,
+      "end": 182.0,
+      "text": "mientras el texto del guión se va mostrando en el panel lateral"
+    },
+    {
+      "id": 61,
+      "start": 182.0,
+      "end": 184.0,
+      "text": "perfectamente sincronizado."
+    },
+    {
+      "id": 62,
+      "start": 184.0,
+      "end": 186.0,
+      "text": "¡Es una locura!"
+    },
+    {
+      "id": 63,
+      "start": 186.0,
+      "end": 189.0,
+      "text": "Hace un año, coordinar la generación de texto,"
+    },
+    {
+      "id": 64,
+      "start": 189.0,
+      "end": 193.0,
+      "text": "síntesis de voz, transcripción temporal y maquetación web"
+    },
+    {
+      "id": 65,
+      "start": 193.0,
+      "end": 196.0,
+      "text": "nos habría llevado semanas de trabajo manual."
+    },
+    {
+      "id": 66,
+      "start": 196.0,
+      "end": 199.0,
+      "text": "Hoy, un agente de IA orquestado por otro agente de IA"
+    },
+    {
+      "id": 67,
+      "start": 199.0,
+      "end": 201.0,
+      "text": "lo ha hecho en minutos."
+    },
+    {
+      "id": 68,
+      "start": 201.0,
+      "end": 204.0,
+      "text": "Pero, como siempre en la ingeniería, hay que ser críticos."
+    },
+    {
+      "id": 69,
+      "start": 204.0,
+      "end": 207.0,
+      "text": "El proyecto funciona, sí, pero no es perfecto."
+    },
+    {
+      "id": 70,
+      "start": 207.0,
+      "end": 211.0,
+      "text": "Si os fijáis en las diapositivas, le pedí explícitamente"
+    },
+    {
+      "id": 71,
+      "start": 211.0,
+      "end": 215.0,
+      "text": "que pusiera una o dos frases por slide para que fuera dinámico."
+    },
+    {
+      "id": 72,
+      "start": 215.0,
+      "end": 218.0,
+      "text": "Sin embargo, el modelo ha metido bloques de cuatro o cinco"
+    },
+    {
+      "id": 73,
+      "start": 218.0,
+      "end": 220.0,
+      "text": "frases de golpe."
+    },
+    {
+      "id": 74,
+      "start": 220.0,
+      "end": 222.0,
+      "text": "Es un problema clásico de contexto."
+    },
+    {
+      "id": 75,
+      "start": 222.0,
+      "end": 225.0,
+      "text": "Al procesar todo el pipeline de forma secuencial en una sola"
+    },
+    {
+      "id": 76,
+      "start": 225.0,
+      "end": 229.0,
+      "text": "pasada, el agente pierde el foco en los detalles finos del diseño"
+    },
+    {
+      "id": 77,
+      "start": 229.0,
+      "end": 231.0,
+      "text": "UI barra UX."
+    },
+    {
+      "id": 78,
+      "start": 231.0,
+      "end": 233.0,
+      "text": "Y ahora quiero que penséis un poco."
+    },
+    {
+      "id": 79,
+      "start": 233.0,
+      "end": 235.0,
+      "text": "¿Cómo solucionaríais esto?"
+    },
+    {
+      "id": 80,
+      "start": 235.0,
+      "end": 238.0,
+      "text": "Todo esto que habéis visto no es más que un prototipo,"
+    },
+    {
+      "id": 81,
+      "start": 238.0,
+      "end": 241.0,
+      "text": "un ejemplo de lo que se puede hacer en tres horas peleando"
+    },
+    {
+      "id": 82,
+      "start": 241.0,
+      "end": 242.0,
+      "text": "contra los elementos."
+    },
+    {
+      "id": 83,
+      "start": 242.0,
+      "end": 244.0,
+      "text": "Hay muchísimo margen de mejora."
+    },
+    {
+      "id": 84,
+      "start": 244.0,
+      "end": 247.0,
+      "text": "¿Queréis ver este proyecto llevado al extremo?"
+    },
+    {
+      "id": 85,
+      "start": 247.0,
+      "end": 250.0,
+      "text": "¿Queréis un video donde optimicemos este pipeline buscando"
+    },
+    {
+      "id": 86,
+      "start": 250.0,
+      "end": 252.0,
+      "text": "el modelo más eficiente en coste?"
+    },
+    {
+      "id": 87,
+      "start": 252.0,
+      "end": 255.0,
+      "text": "¿Donde con un solo prompt podamos tener el curso entero generado"
+    },
+    {
+      "id": 88,
+      "start": 255.0,
+      "end": 259.0,
+      "text": "en menos de 15 minutos ejecutando múltiples agentes en paralelo?"
+    },
+    {
+      "id": 89,
+      "start": 259.0,
+      "end": 263.0,
+      "text": "Uno para el guión, otro para el código, otro para el audio"
+    },
+    {
+      "id": 90,
+      "start": 263.0,
+      "end": 266.0,
+      "text": "y uno por capítulo, comunicándose entre sí?"
+    },
+    {
+      "id": 91,
+      "start": 266.0,
+      "end": 269.0,
+      "text": "Dejádmelo en los comentarios, reventad el botón de like"
+    },
+    {
+      "id": 92,
+      "start": 269.0,
+      "end": 271.0,
+      "text": "y suscribíos si no lo estáis."
+    },
+    {
+      "id": 93,
+      "start": 271.0,
+      "end": 274.0,
+      "text": "Nos vemos en el próximo video, Construyendo el futuro."
+    },
+    {
+      "id": 94,
+      "start": 274.0,
+      "end": 276.0,
+      "text": "¡Hasta la próxima!"
+    }
+  ],
+  "language": "es"
+}

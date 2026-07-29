@@ -1,0 +1,107 @@
+[00:00.000] ¡Arrancamos el cronómetro! Tres horas por delante.
+[00:03.439] Lo primero es meterse al barro.
+[00:05.839] Le pido a Antigravity que compruebe la VRAM de mi gráfica y levante un docker
+[00:11.359] con OYAMA que habíamos creado en el anterior proyecto.
+[00:14.679] Os dejo una descripción en el enlace del vídeo.
+[00:17.160] Parece que lo hace rapidísimo. Me dice que tengo la VRAM libre,
+[00:21.760] solo un giga en uso por Windows.
+[00:23.879] Levante al contenedor.
+[00:25.760] Entro a la interfaz.
+[00:26.839] Le hago una pregunta al modelo Qen 2,5 de 7 billones de parámetros y ¡pumba!
+[00:33.160] CUDA out of memory.
+[00:35.960] El servidor crasea.
+[00:37.640] Vuelvo a mirar la VRAM.
+[00:40.240] Resulta que Windows, en su infinita sabiduría,
+[00:43.240] me había fragmentado la memoria de vídeo porque tenía abiertos en segundo plano
+[00:47.280] como 8Paint, la aplicación de fotos y el Clipchamp chupando RAM como si no hubiera un mañana.
+[00:54.320] Mato todos los procesos, reinicio el contenedor y por fin el modelo de 7B responde.
+[01:00.600] Es el momento de conectar Cloud Code.
+[01:03.400] Le digo a Antigravity que configure las variables de entorno en Windows
+[01:07.439] para que Cloud apunte a nuestro OYAMA local.
+[01:10.159] Lanzamos un simple diola y...
+[01:12.920] Error de conexión.
+[01:15.040] E-C-O-N-N-R-E-S-E-T.
+[01:19.759] Resulta que Cloud Code intenta conectarse usando el protocolo HTTP-2,
+[01:25.759] pero nuestro humilde OYAMA en Docker solo habla HTTP-1.1 en texto plano.
+[01:33.280] Antigravity lo soluciona inyectando una variable de entorno
+[01:36.399] para forzar el HTTP-1.1.
+[01:41.000] Volvemos a probar.
+[01:42.239] Nuevo error.
+[01:43.640] Cloud Code se queja de que el modelo cloud-opus-4-8 no existe.
+[01:50.719] Claro, el CLI de Anthropic tiene los nombres de sus modelos jarcodeados.
+[01:56.479] No acepta que le pidas un quen.
+[01:58.399] La solución?
+[01:59.479] Magia pura.
+[02:01.000] Creamos un model file en OYAMA y hacemos un alias.
+[02:04.119] Básicamente le ponemos una careta de Cloud a nuestro quen local.
+[02:08.199] Lanzamos la prueba.
+[02:09.799] Cloud Code se conecta a nuestro quen de 7B local.
+[02:13.480] Le pide que busque en internet información sobre el vuelo 13 de la Starship
+[02:17.200] y decepción absoluta.
+[02:20.200] El modelo nos devuelve un bloque de código JSON crudo
+[02:23.560] simulando que escribe un archivo.
+[02:25.879] Aquí nos damos de bruces con la realidad de la ingeniería.
+[02:28.879] Esto se llama Tool Call Adherence.
+[02:31.879] Cloud Code inyecta un prompt de sistema gigantesco,
+[02:35.439] lleno de reglas estrictas en formato .xml
+[02:39.040] para que el modelo sepa cómo usar herramientas de la terminal.
+[02:42.400] Un modelo de 7 billones de parámetros,
+[02:44.640] al ver ese bloque de texto masivo, se satura.
+[02:47.640] Es como darle el manual de vuelo de un cohete Raptor a un estudiante de primaria.
+[02:51.920] Entra en pánico y te devuelve una plantilla genérica.
+[02:55.319] Esto ya lo comentamos en el anterior vídeo.
+[02:57.640] Sabíamos que iba a ser imposible, pero había que intentarlo.
+[03:01.080] Quedan dos horas.
+[03:02.599] Decido subir la apuesta.
+[03:04.480] Le digo a Antigravity.
+[03:05.960] Mata el contenedor.
+[03:07.319] Libera toda la VRAM.
+[03:09.959] Vamos a descargar Qend 2.5 Coder de 14 billones de parámetros.
+[03:15.319] Son 9 gigas de descarga.
+[03:17.719] Mientras esperamos, le pido a Antigravity que investigue
+[03:20.399] qué hay de nuevo en Hanging Face.
+[03:22.560] Descubrimos que los chinos de Moonshot AI acaban de sacar
+[03:25.719] Kimi-K3, un monstruo de 2,8 billones de parámetros
+[03:30.560] y Kimi-K2.7 Code, especializado en agentes.
+[03:34.759] Le pido un informe técnico de hardware para correr eso en local.
+[03:38.320] Antigravity me lo genera y me dice que necesito un clúster
+[03:41.200] de 64 GPUs empresariales H100 y casi un terabyte de VRAM.
+[03:48.719] Casi nada.
+[03:49.920] Evidentemente, descartado para mi pobre 3060Ti.
+[03:53.960] Termina la descarga del modelo de 14B.
+[03:56.560] Hacemos los alias, configuramos todo,
+[03:58.960] lanzo la misma consulta sobre la Starship a Cloud Code,
+[04:02.240] apuntando a nuestro 14B local y vuelve a fallar.
+[04:06.879] Hace exactamente lo mismo.
+[04:09.159] Devuelve un JS o N inventado.
+[04:12.400] Me tomo un café mientras miro la pantalla.
+[04:14.919] Queda una hora y media.
+[04:16.560] Asumo la derrota local.
+[04:18.319] Los modelos pequeños, por muy buenos que sean programando,
+[04:21.399] no tienen la capacidad cognitiva para mantener el formato
+[04:24.120] estricto de un agente autónomo complejo como Cloud Code.
+[04:28.279] Necesitamos un modelo de al menos 32 o 70 billones de
+[04:31.839] parámetros y eso no cabe en mi gráfica.
+[04:34.720] Para este caso, no vamos a tirar la toalla.
+[04:37.240] Si no podemos correr el cerebro en local,
+[04:39.400] vamos a usar el plan B, la arquitectura de proxy.
+[04:43.040] Le digo a AntiGravity, cierra o llama.
+[04:45.840] Vamos a usar la API de Kimi en la nube,
+[04:48.079] pero sin tocar la configuración de Cloud Code.
+[04:51.160] Aquí es donde el trabajo en equipo brilla.
+[04:53.519] AntiGravity me guía para registrarme en la plataforma de
+[04:56.160] Moonshot AI y sacar una API key.
+[04:59.800] Luego, instalamos Light LLM en local.
+[05:03.439] Creamos un archivo de configuración para que Light LLM
+[05:07.079] escuche en el puerto 11434, el mismo de Ollama,
+[05:12.040] y mapee las peticiones de Cloud a los modelos Kimi K3 y Kimi
+[05:16.079] Code en la nube.
+[05:17.759] Lanzo la consulta.
+[05:19.439] La señal sale de Cloud Code, engañado pensando que habla con
+[05:22.560] Ollama.
+[05:23.279] Entra en Light LLM, se traduce al formato de Open AI,
+[05:27.199] viaja a la nube de Kimi y, error, insufficient balance.
+[05:32.240] La cuenta de Kimi está a cero.
+[05:34.360] La cruda realidad del Cloud.
+[05:36.480] Saco la tarjeta, recargo 10 euros a la velocidad de la luz,
+[05:40.160] reinicio el proxy y vuelvo a lanzar.

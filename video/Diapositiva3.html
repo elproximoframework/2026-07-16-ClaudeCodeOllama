@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent Pipeline - Tech Blueprint</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&family=Inter:wght@300;400;600&family=Fira+Code:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* =========================================
+           CONFIGURACIÓN BASE - MODO AZUL TECH BLUEPRINT
+           ========================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body,
+        html {
+            height: 100%;
+            /* Degradado profundo azul técnico */
+            background: radial-gradient(circle at 50% 50%, #1e3a8a 0%, #0f172a 50%, #020617 100%);
+            color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+
+        .main-view {
+            display: flex;
+            height: 100vh;
+        }
+
+        .presentation-wrapper {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1500px;
+        }
+
+        /* =========================================
+           PANEL LATERAL (SCRIPT)
+           ========================================= */
+        #script-panel {
+            width: 450px;
+            flex-shrink: 0;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-left: 1px solid rgba(56, 189, 248, 0.3);
+            overflow-y: auto;
+            padding: 2.5rem;
+            z-index: 50;
+            box-shadow: -15px 0 30px rgba(0, 0, 0, 0.8), inset 2px 0 15px rgba(56, 189, 248, 0.05);
+        }
+
+        #script-panel::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        #script-panel::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 1);
+        }
+
+        #script-panel::-webkit-scrollbar-thumb {
+            background: #0ea5e9;
+            border-radius: 10px;
+        }
+
+        #script-panel h2 {
+            font-family: 'Montserrat', sans-serif;
+            color: #7dd3fc;
+            margin-bottom: 1.2rem;
+            font-size: 1.1rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(125, 211, 252, 0.5);
+            display: flex;
+            align-items: center;
+        }
+
+        #script-panel .active-script {
+            color: #f1f5f9;
+            border-left: 3px solid #38bdf8;
+            padding-left: 18px;
+            background: linear-gradient(90deg, rgba(56, 189, 248, 0.15) 0%, transparent 100%);
+            border-radius: 0 8px 8px 0;
+            font-weight: 400;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        /* =========================================
+           DIAPOSITIVAS Y ESTILOS
+           ========================================= */
+        .slide {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem;
+            opacity: 0;
+            transform: scale(0.9) translateZ(-100px) rotateX(5deg);
+            transition: all 0.8s cubic-bezier(0.25, 1, 0.2, 1);
+        }
+
+        .slide.active {
+            display: flex;
+            z-index: 10;
+            opacity: 1;
+            transform: scale(1) translateZ(0) rotateX(0deg);
+        }
+
+        .tech-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            letter-spacing: -1px;
+            color: #ffffff;
+            text-shadow: 0 0 25px rgba(56, 189, 248, 0.8);
+            line-height: 1.1;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #ffffff, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Glassmorphism Técnico */
+        .glass-box {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(56, 189, 248, 0.1);
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .glass-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.8), transparent);
+        }
+
+        /* =========================================
+           ANIMACIONES: FONDO BLUEPRINT Y OBJETOS
+           ========================================= */
+        .blueprint-grid {
+            position: absolute;
+            width: 300%;
+            height: 300%;
+            top: -100%;
+            left: -100%;
+            z-index: 0;
+            background-image:
+                linear-gradient(rgba(56, 189, 248, 0.15) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.15) 1px, transparent 1px),
+                linear-gradient(rgba(56, 189, 248, 0.05) 2px, transparent 2px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.05) 2px, transparent 2px);
+            background-size: 40px 40px, 40px 40px, 200px 200px, 200px 200px;
+            animation: blueprint-pan 90s linear infinite;
+            transform: perspective(1000px) rotateX(60deg) scale(1.2);
+            transform-origin: center center;
+        }
+
+        @keyframes blueprint-pan {
+            0% {
+                transform: perspective(1000px) rotateX(60deg) scale(1.2) translateY(0);
+            }
+
+            100% {
+                transform: perspective(1000px) rotateX(60deg) scale(1.2) translateY(200px);
+            }
+        }
+
+        /* Iconos 3D y Movimiento */
+        .icon-3d {
+            filter: drop-shadow(0 15px 15px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 25px rgba(56, 189, 248, 0.5));
+            transform-style: preserve-3d;
+            animation: spin-3d 12s linear infinite;
+        }
+
+        @keyframes spin-3d {
+            0% {
+                transform: rotateY(0deg) rotateX(10deg);
+            }
+
+            50% {
+                transform: rotateY(180deg) rotateX(-10deg) translateY(-10px);
+            }
+
+            100% {
+                transform: rotateY(360deg) rotateX(10deg);
+            }
+        }
+
+        .anim-scale-in {
+            animation: scale-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            opacity: 0;
+            transform: scale(0.8);
+        }
+
+        @keyframes scale-in {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Data Pipeline */
+        .data-pipeline {
+            position: relative;
+            height: 2px;
+            background: rgba(56, 189, 248, 0.2);
+            overflow: hidden;
+            border-radius: 2px;
+        }
+
+        .data-packet {
+            position: absolute;
+            top: -1px;
+            left: -20%;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #38bdf8, #ffffff);
+            box-shadow: 0 0 15px #38bdf8;
+            border-radius: 2px;
+            animation: packet-travel 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes packet-travel {
+            0% {
+                left: -20%;
+            }
+
+            100% {
+                left: 120%;
+            }
+        }
+
+        .anim-float {
+            animation: float-y 4s ease-in-out infinite;
+        }
+
+        @keyframes float-y {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .anim-pulse-glow {
+            animation: pulse-glow 2s infinite alternate;
+        }
+
+        @keyframes pulse-glow {
+            0% {
+                filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.4));
+            }
+
+            100% {
+                filter: drop-shadow(0 0 35px rgba(56, 189, 248, 1));
+                color: #ffffff;
+            }
+        }
+
+        .anim-enter {
+            animation: enter-up 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        @keyframes enter-up {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .anim-rotate-gear {
+            animation: rotate-gear 10s linear infinite;
+        }
+
+        @keyframes rotate-gear {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Partículas de Fondo */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.8;
+            pointer-events: none;
+            z-index: 1;
+            animation: float-particle linear infinite;
+        }
+
+        @keyframes float-particle {
+            0% {
+                transform: translateY(110vh) translateX(0) scale(1);
+                opacity: 0;
+            }
+
+            15% {
+                opacity: 1;
+            }
+
+            85% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-10vh) translateX(50px) scale(0.2);
+                opacity: 0;
+            }
+        }
+
+        /* =========================================
+           CONTROLES Y UI
+           ========================================= */
+        #controls {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(calc(-50% - 225px));
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), inset 0 0 15px rgba(56, 189, 248, 0.1);
+            padding: 12px 30px;
+            border-radius: 100px;
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        #controls button {
+            background: none;
+            border: none;
+            color: #7dd3fc;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        #controls button:hover:not(:disabled) {
+            color: #ffffff;
+            transform: scale(1.2);
+            text-shadow: 0 0 15px #38bdf8;
+        }
+
+        #slide-indicator {
+            color: #e0f2fe;
+            font-weight: 800;
+            font-family: 'Montserrat', sans-serif;
+            min-width: 65px;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        #audio-player {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 280px;
+            opacity: 0.4;
+            transition: 0.3s;
+            z-index: 100;
+            /* Adaptación del player al fondo oscuro */
+            filter: invert(1) hue-rotate(180deg) contrast(1.2);
+        }
+
+        #audio-player:hover {
+            opacity: 1;
+        }
+
+        /* Acentos UI */
+        .corner-bracket {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border: 2px solid #0ea5e9;
+            opacity: 0.5;
+            z-index: 2;
+        }
+
+        .cb-tl {
+            top: 30px;
+            left: 30px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .cb-tr {
+            top: 30px;
+            right: 30px;
+            border-left: none;
+            border-bottom: none;
+        }
+
+        .cb-bl {
+            bottom: 30px;
+            left: 30px;
+            border-right: none;
+            border-top: none;
+        }
+
+        .cb-br {
+            bottom: 30px;
+            right: 30px;
+            border-left: none;
+            border-top: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-view">
+        <div class="presentation-wrapper">
+            <div class="blueprint-grid"></div>
+            <div id="particles-container" style="position:absolute;inset:0;pointer-events:none;z-index:1;"></div>
+
+            <!-- UI Deco -->
+            <div class="corner-bracket cb-tl"></div>
+            <div class="corner-bracket cb-tr"></div>
+            <div class="corner-bracket cb-bl"></div>
+            <div class="corner-bracket cb-br"></div>
+
+            <!-- SLIDES -->
+
+            <!-- Slide 1 -->
+            <div class="slide active" id="slide-0">
+                <div class="text-center z-10 w-full max-w-4xl">
+                    <i class="fas fa-terminal text-[7rem] text-cyan-400 mb-8 anim-pulse-glow icon-3d anim-float"></i>
+                    <h1 class="tech-title text-7xl mb-6 anim-enter">¡BOOM! <span class="gradient-text">¡Funciona!</span>
+                    </h1>
+                    <p class="text-cyan-100 text-2xl font-light anim-enter" style="animation-delay: 0.2s;">Kimi analiza
+                        el prompt.</p>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="slide" id="slide-1">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-6xl mb-12 text-center anim-enter">Límite de Contexto</h2>
+                    <div class="glass-box p-12 max-w-3xl text-center anim-scale-in">
+                        <i class="fas fa-brain text-7xl text-slate-400 mb-6"></i>
+                        <p class="text-cyan-200 text-2xl font-light">Se da cuenta de que no sabe nada del vuelo 13 de la
+                            Starship.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="slide" id="slide-2">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-6xl mb-10 text-center anim-enter">Búsqueda Externa</h2>
+                    <div class="glass-box p-10 max-w-4xl w-full flex items-center gap-6 anim-scale-in">
+                        <i class="fas fa-robot text-5xl text-cyan-400"></i>
+                        <div class="data-pipeline flex-1">
+                            <div class="data-packet"></div>
+                        </div>
+                        <i class="fas fa-globe text-5xl text-blue-300 anim-pulse-glow"></i>
+                        <div class="data-pipeline flex-1">
+                            <div class="data-packet" style="animation-delay: 0.5s;"></div>
+                        </div>
+                        <i class="fas fa-terminal text-5xl text-white"></i>
+                    </div>
+                    <p class="text-cyan-100 text-xl mt-8 max-w-3xl text-center anim-enter">Emite una llamada a la
+                        herramienta de búsqueda web Light LLM, la traduce, mi terminal ejecuta la búsqueda real en
+                        Internet...</p>
+                </div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="slide" id="slide-3">
+                <div class="text-center z-10 w-full max-w-4xl flex flex-col items-center">
+                    <div class="relative w-48 h-48 mb-8 anim-float">
+                        <i
+                            class="fas fa-file-check text-[7rem] text-green-400 absolute inset-0 flex items-center justify-center icon-3d anim-pulse-glow"></i>
+                    </div>
+                    <h2 class="tech-title text-5xl mb-6 anim-enter text-white">Resumen Perfecto</h2>
+                    <p class="text-cyan-200 text-2xl font-light anim-enter">...le devuelve los datos a Kimi, y Kimi me
+                        escupe un resumen perfecto en español sobre el amerizaje suave del Super Heavy.</p>
+                </div>
+            </div>
+
+            <!-- Slide 5 -->
+            <div class="slide" id="slide-4">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-7xl mb-8 text-center anim-enter">Magia <span
+                            class="gradient-text">Pura</span></h2>
+                    <div class="glass-box p-10 max-w-3xl text-center anim-scale-in">
+                        <i class="fas fa-wand-magic-sparkles text-6xl text-cyan-300 mb-6 anim-float"></i>
+                        <p class="text-white text-2xl font-light">Hemos creado un Frankenstein tecnológico que funciona
+                            a la perfección.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 6 -->
+            <div class="slide" id="slide-5">
+                <div class="text-center w-full max-w-4xl">
+                    <i class="fas fa-clock text-[8rem] text-cyan-400 mb-8 anim-pulse-glow icon-3d"></i>
+                    <h2 class="tech-title text-7xl mb-4 anim-enter">¡Quedan 45 minutos!</h2>
+                    <p class="text-cyan-200 text-3xl font-light anim-enter">Es la hora del despliegue final. El objetivo
+                        real del video.</p>
+                </div>
+            </div>
+
+            <!-- Slide 7 -->
+            <div class="slide" id="slide-6">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-6xl mb-10 text-center anim-enter">Pipeline Automatizado</h2>
+                    <div class="glass-box p-10 max-w-3xl w-full border-cyan-400 anim-scale-in">
+                        <i
+                            class="fas fa-network-wired text-6xl text-cyan-400 mb-6 block text-center anim-pulse-glow"></i>
+                        <p class="text-xl text-white text-center font-light">Crear el pipeline automatizado para generar
+                            el curso de IA. Yo diseño la arquitectura de una skill personalizada para Cloud Code.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 8 -->
+            <div class="slide" id="slide-7">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-6xl mb-12 text-center anim-enter">¿Qué es una Skill?</h2>
+                    <div class="glass-box p-12 max-w-3xl text-center anim-scale-in">
+                        <i class="fas fa-bolt text-7xl text-yellow-400 mb-6 anim-float"
+                            style="filter: drop-shadow(0 0 20px rgba(250, 204, 21, 0.6));"></i>
+                        <p class="text-cyan-100 text-2xl font-light">Una skill es básicamente un conjunto de
+                            instrucciones, prompts y scripts que le dan superpoderes a la gente.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 9 -->
+            <div class="slide" id="slide-8">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-5xl mb-10 text-center anim-enter">Estructura Base</h2>
+                    <div class="glass-box p-8 max-w-3xl w-full border-cyan-500/50 anim-scale-in">
+                        <div
+                            class="font-mono text-cyan-300 text-left mb-6 text-sm bg-slate-900 p-4 rounded border border-cyan-800">
+                            > mkdir .agents-skills-curso-agentes-ia<br>
+                            > cd .agents-skills-curso-agentes-ia<br>
+                            > init_structure --agent AntiGravity
+                        </div>
+                        <p class="text-white text-xl font-light text-center">Le paso a AntiGravity mis indicaciones y él
+                            me estructura todo en una carpeta.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 10 -->
+            <div class="slide" id="slide-9">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <span class="text-cyan-400 font-mono tracking-widest uppercase mb-4 text-sm anim-enter">Paso 1 de
+                        6</span>
+                    <h2 class="tech-title text-6xl mb-10 text-center anim-enter">Generación de Guion</h2>
+                    <div class="glass-box p-10 max-w-3xl w-full flex items-center gap-8 anim-scale-in">
+                        <i class="fas fa-file-signature text-6xl text-cyan-300"></i>
+                        <p class="text-lg text-cyan-100 text-left font-light">El pipeline tiene seis pasos estrictos.
+                            Primero, el agente debe leer mis apuntes en Markdown y generar un guion de 1500 palabras con
+                            tono de presentador carismático.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 11 -->
+            <div class="slide" id="slide-10">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <span class="text-cyan-400 font-mono tracking-widest uppercase mb-4 text-sm anim-enter">Paso 2 de
+                        6</span>
+                    <h2 class="tech-title text-6xl mb-10 text-center anim-enter">Segmentación Lógica</h2>
+                    <div class="glass-box p-10 max-w-3xl w-full flex items-center gap-8 anim-scale-in">
+                        <i class="fas fa-scissors text-6xl text-cyan-300"></i>
+                        <p class="text-lg text-cyan-100 text-left font-light">Segundo, debe segmentar ese guion en
+                            partes pequeñas cortando exactamente por los saltos de párrafo para no romper las frases.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 12 -->
+            <div class="slide" id="slide-11">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <span class="text-cyan-400 font-mono tracking-widest uppercase mb-4 text-sm anim-enter">Paso 3 de
+                        6</span>
+                    <h2 class="tech-title text-6xl mb-10 text-center anim-enter">Síntesis de Voz</h2>
+                    <div class="glass-box p-10 max-w-3xl w-full flex items-center gap-8 anim-scale-in">
+                        <i class="fas fa-microphone-lines text-6xl text-cyan-300 anim-pulse-glow"></i>
+                        <p class="text-lg text-cyan-100 text-left font-light">Tercero, debe ejecutar un script de Python
+                            que hemos creado para llamar a la API de ElevenLabs y generar una locución de audio
+                            hiperrealista.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 13 -->
+            <div class="slide" id="slide-12">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <span class="text-cyan-400 font-mono tracking-widest uppercase mb-4 text-sm anim-enter">Paso 4 de
+                        6</span>
+                    <h2 class="tech-title text-5xl mb-10 text-center anim-enter">Transcripción Temporal</h2>
+                    <div class="glass-box p-10 max-w-3xl w-full flex items-center gap-8 anim-scale-in">
+                        <i class="fas fa-code text-6xl text-cyan-300"></i>
+                        <p class="text-lg text-cyan-100 text-left font-light">Cuarto, debe pasar ese audio por otro
+                            script de Python con el modelo Whisper de OpenAI para obtener una transcripción exacta y un
+                            JSON con los timestamps de cada frase.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 14 -->
+            <div class="slide" id="slide-13">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <span class="text-cyan-400 font-mono tracking-widest uppercase mb-4 text-sm anim-enter">Paso 5 de
+                        6</span>
+                    <h2 class="tech-title text-6xl mb-10 text-center anim-enter">Inyección HTML5</h2>
+                    <div class="glass-box p-10 max-w-3xl w-full text-center anim-scale-in">
+                        <i class="fab fa-html5 text-7xl text-orange-500 mb-6 icon-3d"></i>
+                        <p class="text-xl text-white font-light">Esto será útil para el siguiente paso. Quinto, debe
+                            inyectar todo esto en una plantilla HTML5...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 15 -->
+            <div class="slide" id="slide-14">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-6xl mb-10 text-center anim-enter">Estilo Tech Blueprint</h2>
+                    <div
+                        class="glass-box p-10 max-w-3xl w-full text-center border-cyan-400 anim-scale-in shadow-[0_0_30px_rgba(34,211,238,0.2)]">
+                        <i class="fas fa-palette text-6xl text-cyan-300 mb-6 anim-float"></i>
+                        <p class="text-xl text-cyan-100 font-light">...con CSS animado estilo Tech Blueprint, fondo azul
+                            profundo, partículas y aspecto de panel de control.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 16 -->
+            <div class="slide" id="slide-15">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <span class="text-cyan-400 font-mono tracking-widest uppercase mb-4 text-sm anim-enter">Paso 6 de
+                        6</span>
+                    <h2 class="tech-title text-6xl mb-10 text-center anim-enter">Automatización Total</h2>
+                    <div class="glass-box p-10 max-w-3xl w-full text-center anim-scale-in">
+                        <i class="fas fa-play-circle text-7xl text-cyan-400 mb-6 anim-pulse-glow"></i>
+                        <p class="text-xl text-white font-light">Gracias a las marcas de tiempo, las diapositivas irán
+                            cambiando automáticamente durante la visualización. Todo esto de forma autónoma.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 17 -->
+            <div class="slide" id="slide-16">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-6xl mb-10 text-center anim-enter">Lanzando el Comando</h2>
+                    <div class="glass-box p-8 max-w-3xl w-full border-cyan-500/50 anim-scale-in">
+                        <div
+                            class="font-mono text-green-400 text-left mb-6 text-sm bg-slate-950 p-4 rounded border border-slate-700">
+                            root@cloud-code:~# execute_pipeline --agent AntiGravity --connect Kimi<br>
+                            <span class="text-slate-400">Initializing connection...</span>
+                        </div>
+                        <p class="text-white text-xl font-light text-center">Le digo a Antigravity que lance el comando
+                            a través de Cloud Code usando nuestra conexión a Kimi.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 18 -->
+            <div class="slide" id="slide-17">
+                <div class="text-center w-full max-w-4xl">
+                    <i class="fas fa-server text-[7rem] text-cyan-400 mb-8 anim-pulse-glow icon-3d"></i>
+                    <h2 class="tech-title text-6xl mb-6 anim-enter text-white">Escupiendo Logs</h2>
+                    <p class="text-cyan-200 text-3xl font-light anim-enter">Y aquí, amigos, es donde la tensión se
+                        palpa. Vemos la terminal escupir logs.</p>
+                </div>
+            </div>
+
+            <!-- Slide 19 -->
+            <div class="slide" id="slide-18">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-6xl mb-10 text-center anim-enter">Procesando...</h2>
+                    <div class="glass-box p-10 max-w-3xl w-full flex items-center gap-8 anim-scale-in">
+                        <i class="fas fa-cogs text-6xl text-cyan-300 anim-rotate-gear"></i>
+                        <ul class="text-left space-y-3 font-mono text-sm text-cyan-100">
+                            <li><i class="fas fa-check text-green-400 mr-2"></i> El agente lee la skill.</li>
+                            <li><i class="fas fa-check text-green-400 mr-2"></i> Empieza a crear la carpeta del capítulo
+                                1.</li>
+                            <li><i class="fas fa-check text-green-400 mr-2"></i> Genera el guion.</li>
+                            <li><i class="fas fa-check text-green-400 mr-2"></i> Lo divide.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 20 -->
+            <div class="slide" id="slide-19">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-6xl mb-10 text-center anim-enter">Generando Audio</h2>
+                    <div class="glass-box p-10 max-w-3xl w-full flex items-center gap-8 anim-scale-in">
+                        <i class="fas fa-file-audio text-6xl text-cyan-400 anim-bounce-soft"></i>
+                        <p class="text-xl text-white font-light">Llama a ElevenLabs. Veo aparecer los archivos MP3 en mi
+                            disco duro.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 21 -->
+            <div class="slide" id="slide-20">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-6xl mb-10 text-center anim-enter">Ensamblando UI</h2>
+                    <div class="glass-box p-10 max-w-4xl w-full text-left anim-scale-in border-cyan-500/40">
+                        <p class="text-lg text-cyan-100 font-light mb-4"><i
+                                class="fas fa-angle-right text-cyan-400 mr-2"></i> Llama a Whisper. Aparecen los JSON
+                            con los milisegundos.</p>
+                        <p class="text-lg text-cyan-100 font-light"><i
+                                class="fas fa-angle-right text-cyan-400 mr-2"></i> Empieza a picar el código HTML y CSS
+                            de las diapositivas.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 22 -->
+            <div class="slide" id="slide-21">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-7xl mb-8 text-center anim-enter">Misión Cumplida</h2>
+                    <div
+                        class="glass-box p-10 max-w-3xl text-center anim-scale-in border-green-500/50 shadow-[0_0_30px_rgba(34,197,94,0.2)]">
+                        <i class="fas fa-check-circle text-6xl text-green-400 mb-6 anim-pulse-glow"></i>
+                        <p class="text-white text-xl font-light">El reloj marca que quedan cinco minutos. Antigravity me
+                            confirma que la tarea ha terminado. El agente se apaga.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 23 -->
+            <div class="slide" id="slide-22">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-6xl mb-10 text-center anim-enter">El Resultado</h2>
+                    <div class="glass-box p-10 max-w-3xl w-full flex items-center gap-8 anim-scale-in">
+                        <i class="fas fa-window-maximize text-6xl text-cyan-300"></i>
+                        <p class="text-xl text-white text-left font-light">Abro el archivo
+                            <code>diapositivas-parte-1.html</code> en el navegador. Y esto que estáis viendo en pantalla
+                            es el resultado.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 24 -->
+            <div class="slide" id="slide-23">
+                <div class="text-center z-10 w-full max-w-4xl flex flex-col items-center">
+                    <div class="relative w-48 h-48 mb-8 anim-float">
+                        <i
+                            class="fas fa-border-all text-[7rem] text-cyan-400 absolute inset-0 flex items-center justify-center icon-3d"></i>
+                    </div>
+                    <h2 class="tech-title text-5xl mb-6 anim-enter text-white">Interfaz Viva</h2>
+                    <p class="text-cyan-200 text-2xl font-light anim-enter">El fondo azul con la cuadrícula técnica se
+                        mueve. El reproductor de audio está integrado.</p>
+                </div>
+            </div>
+
+            <!-- Slide 25 -->
+            <div class="slide" id="slide-24">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-6xl mb-10 text-center anim-enter">Sincronización</h2>
+                    <div class="glass-box p-10 max-w-3xl w-full text-center anim-scale-in">
+                        <i class="fas fa-volume-high text-6xl text-cyan-300 mb-6 anim-pulse-glow"></i>
+                        <p class="text-xl text-white font-light">Le doy al play y la voz sintética empieza a hablar
+                            mientras el texto del guion se va mostrando en el panel lateral perfectamente sincronizado.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 26 -->
+            <div class="slide" id="slide-25">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-7xl mb-8 text-center anim-enter">¡Es una locura!</h2>
+                    <div class="glass-box p-10 max-w-4xl text-center anim-scale-in border-cyan-400">
+                        <i class="fas fa-calendar-times text-6xl text-slate-400 mb-6"></i>
+                        <p class="text-cyan-100 text-xl font-light">Hace un año, coordinar la generación de texto,
+                            síntesis de voz, transcripción temporal y maquetación web nos habría llevado semanas de
+                            trabajo manual.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 27 -->
+            <div class="slide" id="slide-26">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-6xl mb-10 text-center anim-enter">IA Orquestando IA</h2>
+                    <div
+                        class="glass-box p-12 max-w-3xl w-full flex justify-center items-center gap-12 anim-scale-in border-cyan-300 shadow-[0_0_40px_rgba(34,211,238,0.3)]">
+                        <i class="fas fa-robot text-6xl text-cyan-400"></i>
+                        <i class="fas fa-arrow-right-arrow-left text-4xl text-white anim-pulse-glow"></i>
+                        <i class="fas fa-robot text-6xl text-blue-400"></i>
+                    </div>
+                    <p class="text-2xl text-white mt-8 font-light anim-enter">Hoy, un agente de IA orquestado por otro
+                        agente de IA lo ha hecho en minutos.</p>
+                </div>
+            </div>
+
+            <!-- Slide 28 -->
+            <div class="slide" id="slide-27">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-6xl mb-10 text-center anim-enter">Análisis Crítico</h2>
+                    <div class="glass-box p-10 max-w-3xl w-full text-center anim-scale-in border-yellow-500/50">
+                        <i class="fas fa-triangle-exclamation text-6xl text-yellow-400 mb-6 anim-float"></i>
+                        <p class="text-xl text-white font-light">Pero, como siempre en la ingeniería, hay que ser
+                            críticos. El proyecto funciona, sí, pero no es perfecto.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 29 -->
+            <div class="slide" id="slide-28">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-6xl mb-10 text-center anim-enter">El Problema</h2>
+                    <div class="glass-box p-10 max-w-3xl w-full flex items-center gap-8 anim-scale-in">
+                        <i class="fas fa-list-ol text-6xl text-cyan-300"></i>
+                        <p class="text-xl text-white text-left font-light">Si os fijáis en las diapositivas, le pedí
+                            explícitamente que pusiera una o dos frases por slide para que fuera dinámico.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 30 -->
+            <div class="slide" id="slide-29">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-6xl mb-10 text-center anim-enter">Pérdida de Foco</h2>
+                    <div class="glass-box p-10 max-w-3xl w-full text-center anim-scale-in border-red-400/40">
+                        <i class="fas fa-cubes-stacked text-6xl text-slate-400 mb-6"></i>
+                        <p class="text-xl text-cyan-100 font-light">Sin embargo, el modelo ha metido bloques de cuatro o
+                            cinco frases de golpe. Es un problema clásico de contexto.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 31 -->
+            <div class="slide" id="slide-30">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-5xl mb-10 text-center anim-enter">Detalles UI/UX</h2>
+                    <div class="glass-box p-10 max-w-4xl w-full text-center anim-scale-in">
+                        <i class="fas fa-eye-slash text-6xl text-cyan-400 mb-6 anim-pulse-glow"></i>
+                        <p class="text-xl text-white font-light">Al procesar todo el pipeline de forma secuencial en una
+                            sola pasada, el agente pierde el foco en los detalles finos del diseño UI/UX.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 32 -->
+            <div class="slide" id="slide-31">
+                <div class="text-center w-full max-w-4xl">
+                    <i class="fas fa-lightbulb text-[7rem] text-yellow-300 mb-8 anim-pulse-glow icon-3d"></i>
+                    <h2 class="tech-title text-6xl mb-6 anim-enter text-white">¿Cómo lo solucionaríais?</h2>
+                    <p class="text-cyan-200 text-2xl font-light anim-enter">Y ahora quiero que penséis un poco. Todo
+                        esto que habéis visto no es más que un prototipo...</p>
+                </div>
+            </div>
+
+            <!-- Slide 33 -->
+            <div class="slide" id="slide-32">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-6xl mb-10 text-center anim-enter">Margen de Mejora</h2>
+                    <div class="glass-box p-10 max-w-3xl w-full flex items-center gap-8 anim-scale-in">
+                        <i class="fas fa-wrench text-6xl text-cyan-300"></i>
+                        <p class="text-xl text-white text-left font-light">...un ejemplo de lo que se puede hacer en
+                            tres horas peleando contra los elementos. Hay muchísimo margen de mejora.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 34 -->
+            <div class="slide" id="slide-33">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-6xl mb-10 text-center anim-enter">Al Extremo</h2>
+                    <div
+                        class="glass-box p-10 max-w-3xl w-full text-center anim-scale-in border-cyan-400 shadow-[0_0_35px_rgba(34,211,238,0.25)]">
+                        <i class="fas fa-rocket text-7xl text-cyan-400 mb-6 anim-float"></i>
+                        <p class="text-xl text-white font-light">¿Queréis ver este proyecto llevado al extremo? ¿Queréis
+                            un video donde optimicemos este pipeline buscando el modelo más eficiente en coste?</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 35 -->
+            <div class="slide" id="slide-34">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-5xl mb-10 text-center anim-enter">Ejecución en Paralelo</h2>
+                    <div class="glass-box p-10 max-w-4xl w-full text-center anim-scale-in">
+                        <i class="fas fa-network-wired text-6xl text-cyan-300 mb-6 icon-3d"></i>
+                        <p class="text-xl text-white font-light">¿Donde con un solo prompt podamos tener el curso entero
+                            generado en menos de 15 minutos ejecutando múltiples agentes en paralelo?</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 36 -->
+            <div class="slide" id="slide-35">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-5xl mb-10 text-center anim-enter">Enjambre de Agentes</h2>
+                    <div class="grid grid-cols-4 gap-4 w-full max-w-5xl anim-scale-in">
+                        <div class="glass-box p-6 text-center border-cyan-500/50"><i
+                                class="fas fa-file-alt text-3xl text-cyan-300 mb-2"></i>
+                            <p class="text-xs text-white">Guion</p>
+                        </div>
+                        <div class="glass-box p-6 text-center border-cyan-500/50"><i
+                                class="fas fa-code text-3xl text-cyan-300 mb-2"></i>
+                            <p class="text-xs text-white">Código</p>
+                        </div>
+                        <div class="glass-box p-6 text-center border-cyan-500/50"><i
+                                class="fas fa-music text-3xl text-cyan-300 mb-2"></i>
+                            <p class="text-xs text-white">Audio</p>
+                        </div>
+                        <div class="glass-box p-6 text-center border-cyan-500/50"><i
+                                class="fas fa-layer-group text-3xl text-cyan-300 mb-2"></i>
+                            <p class="text-xs text-white">Capítulos</p>
+                        </div>
+                    </div>
+                    <p class="text-xl text-cyan-100 mt-8 font-light text-center max-w-3xl anim-enter">Uno para el guion,
+                        otro para el código, otro para el audio y uno por capítulo, comunicándose entre sí?</p>
+                </div>
+            </div>
+
+            <!-- Slide 37 -->
+            <div class="slide" id="slide-36">
+                <div class="flex flex-col items-center justify-center w-full">
+                    <h2 class="tech-title text-6xl mb-10 text-center anim-enter">¡Apoya el Proyecto!</h2>
+                    <div class="glass-box p-10 max-w-3xl w-full flex justify-center items-center gap-10 anim-scale-in">
+                        <i class="fas fa-thumbs-up text-6xl text-cyan-400 anim-bounce-soft"></i>
+                        <i class="fas fa-comment text-5xl text-white"></i>
+                        <i class="fas fa-bell text-6xl text-cyan-400 anim-shake-alarm"></i>
+                    </div>
+                    <p class="text-2xl text-white mt-8 font-light anim-enter">Dejádmelo en los comentarios, reventad el
+                        botón de like y suscribíos si no lo estáis.</p>
+                </div>
+            </div>
+
+            <!-- Slide 38 -->
+            <div class="slide" id="slide-37">
+                <div class="text-center w-full max-w-4xl flex flex-col items-center">
+                    <div class="relative w-48 h-48 mb-8 anim-float">
+                        <i
+                            class="fas fa-star text-[7rem] text-cyan-300 absolute inset-0 flex items-center justify-center icon-3d anim-pulse-glow"></i>
+                    </div>
+                    <h2 class="tech-title text-6xl mb-6 anim-enter text-white">Construyendo el Futuro</h2>
+                    <p class="text-cyan-200 text-3xl font-light anim-enter">Nos vemos en el próximo video. ¡Hasta la
+                        próxima!</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Panel de Guion Derecho -->
+        <div id="script-panel">
+            <!-- Inyectado por JS -->
+        </div>
+    </div>
+
+    <!-- Controles -->
+    <div id="controls">
+        <span id="slide-indicator">1 / 38</span>
+    </div>
+
+    <!-- Reproductor de Audio -->
+    <audio id="audio-player" controls>
+        <source src="3.mp3" type="audio/wav">
+        Tu navegador no soporta el audio.
+    </audio>
+
+    <script>
+        // --- DATA DEL GUION ---
+        const scriptData = [
+            { title: "01. ¡Funciona!", text: "¡BOOM! ¡Funciona! Kimi analiza el prompt." },
+            { title: "02. Límite de Contexto", text: "Se da cuenta de que no sabe nada del vuelo 13 de la Starship." },
+            { title: "03. Búsqueda Externa", text: "Emite una llamada a la herramienta de búsqueda web Light LLM, la traduce, mi terminal ejecuta la búsqueda real en Internet..." },
+            { title: "04. Resumen Perfecto", text: "...le devuelve los datos a Kimi, y Kimi me escupe un resumen perfecto en español sobre el amerizaje suave del Super Heavy." },
+            { title: "05. Magia Pura", text: "Magia pura. Hemos creado un Frankenstein tecnológico que funciona a la perfección." },
+            { title: "06. Cuenta Atrás", text: "¡Quedan 45 minutos! Es la hora del despliegue final. El objetivo real del video." },
+            { title: "07. Pipeline Automatizado", text: "Crear el pipeline automatizado para generar el curso de IA. Yo diseño la arquitectura de una skill personalizada para Cloud Code." },
+            { title: "08. ¿Qué es una Skill?", text: "Una skill es básicamente un conjunto de instrucciones, prompts y scripts que le dan superpoderes a la gente." },
+            { title: "09. Estructura Base", text: "Le paso a AntiGravity mis indicaciones y él me estructura todo en una carpeta `.agents-skills-curso-agentes-ia`." },
+            { title: "10. Paso 1: Guion", text: "El pipeline tiene seis pasos estrictos. Primero, el agente debe leer mis apuntes en Markdown y generar un guion de 1500 palabras con tono de presentador carismático." },
+            { title: "11. Paso 2: Segmentación", text: "Segundo, debe segmentar ese guion en partes pequeñas cortando exactamente por los saltos de párrafo para no romper las frases." },
+            { title: "12. Paso 3: Síntesis de Voz", text: "Tercero, debe ejecutar un script de Python que hemos creado para llamar a la API de ElevenLabs y generar una locución de audio hiperrealista." },
+            { title: "13. Paso 4: Transcripción", text: "Cuarto, debe pasar ese audio por otro script de Python con el modelo Whisper de OpenAI para obtener una transcripción exacta y un JSON con los timestamps de cada frase." },
+            { title: "14. Paso 5: Inyección HTML", text: "Esto será útil para el siguiente paso. Quinto, debe inyectar todo esto en una plantilla HTML5..." },
+            { title: "15. Estilo Blueprint", text: "...con CSS animado estilo Tech Blueprint, fondo azul profundo, partículas y aspecto de panel de control." },
+            { title: "16. Automatización Total", text: "Gracias a las marcas de tiempo, las diapositivas irán cambiando automáticamente durante la visualización. Todo esto de forma autónoma." },
+            { title: "17. Lanzando el Comando", text: "Le digo a Antigravity que lance el comando a través de Cloud Code usando nuestra conexión a Kimi." },
+            { title: "18. Escupiendo Logs", text: "Y aquí, amigos, es donde la tensión se palpa. Vemos la terminal escupir logs." },
+            { title: "19. Procesando...", text: "El agente lee la skill. Empieza a crear la carpeta del capítulo 1. Genera el guion. Lo divide." },
+            { title: "20. Generando Audio", text: "Llama a ElevenLabs. Veo aparecer los archivos MP3 en mi disco duro." },
+            { title: "21. Ensamblando UI", text: "Llama a Whisper. Aparecen los JSON con los milisegundos. Empieza a picar el código HTML y CSS de las diapositivas." },
+            { title: "22. Misión Cumplida", text: "El reloj marca que quedan cinco minutos. Antigravity me confirma que la tarea ha terminado. El agente se apaga." },
+            { title: "23. El Resultado", text: "Abro el archivo `diapositivas-parte-1.html` en el navegador. Y esto que estáis viendo en pantalla es el resultado." },
+            { title: "24. Interfaz Viva", text: "El fondo azul con la cuadrícula técnica se mueve. El reproductor de audio está integrado." },
+            { title: "25. Sincronización", text: "Le doy al play y la voz sintética empieza a hablar mientras el texto del guion se va mostrando en el panel lateral perfectamente sincronizado." },
+            { title: "26. ¡Es una locura!", text: "¡Es una locura! Hace un año, coordinar la generación de texto, síntesis de voz, transcripción temporal y maquetación web nos habría llevado semanas de trabajo manual." },
+            { title: "27. IA Orquestando IA", text: "Hoy, un agente de IA orquestado por otro agente de IA lo ha hecho en minutos." },
+            { title: "28. Análisis Crítico", text: "Pero, como siempre en la ingeniería, hay que ser críticos. El proyecto funciona, sí, pero no es perfecto." },
+            { title: "29. El Problema", text: "Si os fijáis en las diapositivas, le pedí explícitamente que pusiera una o dos frases por slide para que fuera dinámico." },
+            { title: "30. Pérdida de Foco", text: "Sin embargo, el modelo ha metido bloques de cuatro o cinco frases de golpe. Es un problema clásico de contexto." },
+            { title: "31. Detalles UI/UX", text: "Al procesar todo el pipeline de forma secuencial en una sola pasada, el agente pierde el foco en los detalles finos del diseño UI/UX." },
+            { title: "32. ¿Cómo lo solucionaríais?", text: "Y ahora quiero que penséis un poco. ¿Cómo solucionaríais esto? Todo esto que habéis visto no es más que un prototipo..." },
+            { title: "33. Margen de Mejora", text: "...un ejemplo de lo que se puede hacer en tres horas peleando contra los elementos. Hay muchísimo margen de mejora." },
+            { title: "34. Al Extremo", text: "¿Queréis ver este proyecto llevado al extremo? ¿Queréis un video donde optimicemos este pipeline buscando el modelo más eficiente en coste?" },
+            { title: "35. Ejecución en Paralelo", text: "¿Donde con un solo prompt podamos tener el curso entero generado en menos de 15 minutos ejecutando múltiples agentes en paralelo?" },
+            { title: "36. Enjambre de Agentes", text: "Uno para el guion, otro para el código, otro para el audio y uno por capítulo, comunicándose entre sí?" },
+            { title: "37. ¡Apoya el Proyecto!", text: "Dejádmelo en los comentarios, reventad el botón de like y suscribíos si no lo estáis." },
+            { title: "38. Construyendo el Futuro", text: "Nos vemos en el próximo video, Construyendo el futuro. ¡Hasta la próxima!" }
+        ];
+
+        let currentSlide = 0;
+        const totalSlides = 38;
+        const slides = document.querySelectorAll('.slide');
+        const scriptPanel = document.getElementById('script-panel');
+        const slideIndicator = document.getElementById('slide-indicator');
+        const audioPlayer = document.getElementById('audio-player');
+
+        // Timestamps en segundos
+        const slideTimestamps = [
+            0.0,    // 01
+            4.0,    // 02
+            7.0,    // 03
+            15.0,   // 04
+            22.0,   // 05
+            28.0,   // 06
+            34.0,   // 07
+            42.0,   // 08
+            48.0,   // 09
+            59.0,   // 10
+            70.0,   // 11
+            78.0,   // 12
+            87.0,   // 13
+            97.0,   // 14
+            105.0,  // 15
+            112.0,  // 16
+            120.0,  // 17
+            126.0,  // 18
+            131.0,  // 19
+            138.0,  // 20
+            143.0,  // 21
+            154.0,  // 22
+            161.0,  // 23
+            171.0,  // 24
+            176.0,  // 25
+            184.0,  // 26
+            196.0,  // 27
+            201.0,  // 28
+            207.0,  // 29
+            215.0,  // 30
+            222.0,  // 31
+            231.0,  // 32
+            238.0,  // 33
+            244.0,  // 34
+            252.0,  // 35
+            259.0,  // 36
+            266.0,  // 37
+            271.0   // 38
+        ];
+
+        // Partículas flotantes
+        const particlesContainer = document.getElementById('particles-container');
+        (function createParticles() {
+            const colors = ['#38bdf8', '#22d3ee', '#67e8f9', '#ffffff'];
+            for (let i = 0; i < 40; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.style.left = Math.random() * 100 + '%';
+                const size = (Math.random() * 3 + 1) + 'px';
+                p.style.width = size;
+                p.style.height = size;
+                p.style.animationDuration = (Math.random() * 25 + 15) + 's';
+                p.style.animationDelay = (Math.random() * 15) + 's';
+                p.style.background = colors[Math.floor(Math.random() * colors.length)];
+                p.style.boxShadow = `0 0 8px ${colors[Math.floor(Math.random() * colors.length)]}`;
+                particlesContainer.appendChild(p);
+            }
+        })();
+
+        // Actualización de diapositiva
+        function updateSlide(index) {
+            slides.forEach((s, i) => {
+                s.classList.remove('active');
+                if (i === index) {
+                    s.classList.add('active');
+                    s.querySelectorAll('.anim-enter, .anim-scale-in').forEach(el => {
+                        el.style.animation = 'none';
+                        el.offsetHeight;
+                        el.style.animation = null;
+                    });
+                }
+            });
+
+            const data = scriptData[index];
+            scriptPanel.innerHTML = `
+                <h2><i class="fas fa-terminal mr-3 text-cyan-400"></i>${data.title}</h2>
+                <div class="active-script transition-all duration-500 ease-in-out mt-4 anim-enter">
+                    ${data.text}
+                </div>
+                <div class="mt-8 pt-4 border-t border-cyan-800/50">
+                    <p class="text-[10px] font-mono text-cyan-600">SYS_THREAD: 0x${Math.floor(Math.random() * 16777215).toString(16).toUpperCase().padStart(6, '0')}</p>
+                    <p class="text-[10px] font-mono text-slate-400 mt-1">NODE_RENDER: ${index + 1}/${totalSlides}</p>
+                    <p class="text-[10px] font-mono text-cyan-700 mt-1">FRAME_CLOCK: ${new Date().toLocaleTimeString('es-ES')}</p>
+                </div>
+            `;
+
+            slideIndicator.textContent = `${index + 1} / ${totalSlides}`;
+        }
+
+        // Sincronización audio -> slide
+        audioPlayer.addEventListener('timeupdate', () => {
+            const currentTime = audioPlayer.currentTime;
+            let activeIndex = 0;
+            for (let i = 0; i < slideTimestamps.length; i++) {
+                if (currentTime >= slideTimestamps[i]) {
+                    activeIndex = i;
+                } else {
+                    break;
+                }
+            }
+            if (activeIndex !== currentSlide) {
+                currentSlide = activeIndex;
+                updateSlide(currentSlide);
+                // Auto-scroll del panel
+                scriptPanel.scrollTop = 0;
+            }
+        });
+
+        // Navegación teclado
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                if (currentSlide < totalSlides - 1) {
+                    audioPlayer.currentTime = slideTimestamps[currentSlide + 1];
+                }
+            }
+            if (e.key === 'ArrowLeft') {
+                if (currentSlide > 0) {
+                    e.preventDefault();
+                    audioPlayer.currentTime = slideTimestamps[currentSlide - 1];
+                }
+            }
+            if (e.key === ' ') {
+                e.preventDefault();
+                if (audioPlayer.paused) audioPlayer.play();
+                else audioPlayer.pause();
+            }
+        });
+
+        // Init
+        updateSlide(0);
+    </script>
+</body>
+
+</html>

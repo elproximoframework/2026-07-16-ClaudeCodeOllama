@@ -1,0 +1,16 @@
+services:
+  litellm_proxy:
+    image: ghcr.io/berriai/litellm:latest
+    container_name: litellm_proxy
+    ports:
+      - "11434:4000"
+    volumes:
+      - ./litellm_config.yaml:/app/config.yaml
+    environment:
+      - MOONSHOT_API_KEY=${API_KEY_MOONSHOT}
+    command:
+      - --config
+      - /app/config.yaml
+      - --port
+      - "4000"
+    restart: unless-stopped

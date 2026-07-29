@@ -1,0 +1,33 @@
+[00:00.000] Me he propuesto el reto de construir un pipeline automatizado, capaz de generar un curso interactivo
+[00:06.000] completo de Inteligencia Artificial, con diapositivas animadas, locución sintética y transcripción
+[00:12.359] sincronizada, en menos de tres horas. Y ojo, porque el plan inicial era hacer todo esto
+[00:18.519] ejecutando el agente Cloud Code, de forma 100% local en mi propia tarjeta gráfica.
+[00:25.199] Si venís del vídeo anterior, recordaréis que ya generamos un curso de Cloud Code en
+[00:29.579] formato texto y os prometí que íbamos a intentar correr esta bestia en local. Os dejo
+[00:35.200] los enlaces a esos vídeos en la descripción, junto con todos los repositorios actualizados.
+[00:40.799] El objetivo de este canal es claro, conocer el presente de la ingeniería para construir
+[00:45.320] el futuro con Inteligencia Artificial. Y para este reto no estoy solo.
+[00:50.799] Todo lo que vais a ver hoy es fruto de un trabajo mano a mano. Yo defino la idea original
+[00:55.799] y la arquitectura base, se la planteo a la IA, ella me propone mejoras y optimizaciones
+[01:01.000] y yo las adapto. En esta locura me acompaña nuestra herramienta estrella, el agente Anti-Gravity.
+[01:07.519] Pero no os confundáis, aquí el humano sigue al mando. Trabajamos codo con codo, lidiando
+[01:13.039] con bugs absurdos y peleando contra el reloj. Antes de arrancar el cronómetro, quiero que
+[01:18.560] entendáis la arquitectura técnica que he diseñado para hoy. Nuestro objetivo inicial
+[01:23.480] es engañar al CLI de Cloud Code. Cloud Code es una herramienta de terminal de Anthropic
+[01:29.840] diseñada para conectarse a sus servidores en la nube y usar modelos gigantes como Cloud
+[01:34.480] 5.0. Lo que queremos hacer es interceptar esas llamadas de red desde Windows y redirigirlas
+[01:41.120] a un puerto local, concretamente el 11434, donde tendremos un contenedor docker corriendo
+[01:48.000] o llama con un modelo de código abierto. El gran cuello de botella aquí es el hardware.
+[01:53.840] Mi gráfica es una RTX 3060 Ti con 8 GB de VRAM. Intentar meter un modelo con capacidades
+[02:02.280] agénticas reales en 8 GB de VRAM es como intentar aparcar una nave Starship de SpaceX
+[02:08.560] en el garaje de tu casa. Tienes que comprimirlo o cuantizarlo, perdiendo precisión por el
+[02:13.860] camino. Si el modelo local falla porque no es lo suficientemente inteligente para entender
+[02:18.500] las complejas instrucciones de Cloud Code, tenemos un plan B, una arquitectura de proxy
+[02:23.700] inverso. Este plan B consiste en levantar un microservicio llamado LightLLM en ese mismo
+[02:30.260] puerto local. LightLLM actuará como un traductor universal en tiempo real. Cloud Code le hablará
+[02:37.300] en el protocolo de Anthropic, LightLLM lo traducirá al protocolo de OpenAI y lo enviará a la
+[02:43.419] nube para que lo procese un modelo de terceros, en este caso, los nuevos y brutales modelos
+[02:48.859] Kimi de Moonshot AI. Y una vez que hayamos conseguido comunicarnos, comenzaremos a generar
+[02:54.659] el curso de forma automática. Quiero destacar que mi forma de trabajar no es la que vamos
+[02:59.819] a presentar en este ejemplo. Este ejemplo es solo para que veamos un caso de uso con Cloud
+[03:04.859] Code y modelos en local y en la nube diferentes a los de Anthropic. Vamos a ver todo el proceso.

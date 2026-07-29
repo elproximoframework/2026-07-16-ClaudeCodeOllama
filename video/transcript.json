@@ -1,0 +1,203 @@
+{
+  "segments": [
+    {
+      "id": 0,
+      "start": 0.0,
+      "end": 6.0,
+      "text": "Me he propuesto el reto de construir un pipeline automatizado, capaz de generar un curso interactivo"
+    },
+    {
+      "id": 1,
+      "start": 6.0,
+      "end": 12.36,
+      "text": "completo de Inteligencia Artificial, con diapositivas animadas, locución sintética y transcripción"
+    },
+    {
+      "id": 2,
+      "start": 12.36,
+      "end": 18.52,
+      "text": "sincronizada, en menos de tres horas. Y ojo, porque el plan inicial era hacer todo esto"
+    },
+    {
+      "id": 3,
+      "start": 18.52,
+      "end": 25.2,
+      "text": "ejecutando el agente Cloud Code, de forma 100% local en mi propia tarjeta gráfica."
+    },
+    {
+      "id": 4,
+      "start": 25.2,
+      "end": 29.58,
+      "text": "Si venís del vídeo anterior, recordaréis que ya generamos un curso de Cloud Code en"
+    },
+    {
+      "id": 5,
+      "start": 29.58,
+      "end": 35.2,
+      "text": "formato texto y os prometí que íbamos a intentar correr esta bestia en local. Os dejo"
+    },
+    {
+      "id": 6,
+      "start": 35.2,
+      "end": 40.8,
+      "text": "los enlaces a esos vídeos en la descripción, junto con todos los repositorios actualizados."
+    },
+    {
+      "id": 7,
+      "start": 40.8,
+      "end": 45.32,
+      "text": "El objetivo de este canal es claro, conocer el presente de la ingeniería para construir"
+    },
+    {
+      "id": 8,
+      "start": 45.32,
+      "end": 50.8,
+      "text": "el futuro con Inteligencia Artificial. Y para este reto no estoy solo."
+    },
+    {
+      "id": 9,
+      "start": 50.8,
+      "end": 55.8,
+      "text": "Todo lo que vais a ver hoy es fruto de un trabajo mano a mano. Yo defino la idea original"
+    },
+    {
+      "id": 10,
+      "start": 55.8,
+      "end": 61.0,
+      "text": "y la arquitectura base, se la planteo a la IA, ella me propone mejoras y optimizaciones"
+    },
+    {
+      "id": 11,
+      "start": 61.0,
+      "end": 67.52,
+      "text": "y yo las adapto. En esta locura me acompaña nuestra herramienta estrella, el agente Anti-Gravity."
+    },
+    {
+      "id": 12,
+      "start": 67.52,
+      "end": 73.04,
+      "text": "Pero no os confundáis, aquí el humano sigue al mando. Trabajamos codo con codo, lidiando"
+    },
+    {
+      "id": 13,
+      "start": 73.04,
+      "end": 78.56,
+      "text": "con bugs absurdos y peleando contra el reloj. Antes de arrancar el cronómetro, quiero que"
+    },
+    {
+      "id": 14,
+      "start": 78.56,
+      "end": 83.48,
+      "text": "entendáis la arquitectura técnica que he diseñado para hoy. Nuestro objetivo inicial"
+    },
+    {
+      "id": 15,
+      "start": 83.48,
+      "end": 89.84,
+      "text": "es engañar al CLI de Cloud Code. Cloud Code es una herramienta de terminal de Anthropic"
+    },
+    {
+      "id": 16,
+      "start": 89.84,
+      "end": 94.48,
+      "text": "diseñada para conectarse a sus servidores en la nube y usar modelos gigantes como Cloud"
+    },
+    {
+      "id": 17,
+      "start": 94.48,
+      "end": 101.12,
+      "text": "5.0. Lo que queremos hacer es interceptar esas llamadas de red desde Windows y redirigirlas"
+    },
+    {
+      "id": 18,
+      "start": 101.12,
+      "end": 108.0,
+      "text": "a un puerto local, concretamente el 11434, donde tendremos un contenedor docker corriendo"
+    },
+    {
+      "id": 19,
+      "start": 108.0,
+      "end": 113.84,
+      "text": "o llama con un modelo de código abierto. El gran cuello de botella aquí es el hardware."
+    },
+    {
+      "id": 20,
+      "start": 113.84,
+      "end": 122.28,
+      "text": "Mi gráfica es una RTX 3060 Ti con 8 GB de VRAM. Intentar meter un modelo con capacidades"
+    },
+    {
+      "id": 21,
+      "start": 122.28,
+      "end": 128.56,
+      "text": "agénticas reales en 8 GB de VRAM es como intentar aparcar una nave Starship de SpaceX"
+    },
+    {
+      "id": 22,
+      "start": 128.56,
+      "end": 133.86,
+      "text": "en el garaje de tu casa. Tienes que comprimirlo o cuantizarlo, perdiendo precisión por el"
+    },
+    {
+      "id": 23,
+      "start": 133.86,
+      "end": 138.5,
+      "text": "camino. Si el modelo local falla porque no es lo suficientemente inteligente para entender"
+    },
+    {
+      "id": 24,
+      "start": 138.5,
+      "end": 143.7,
+      "text": "las complejas instrucciones de Cloud Code, tenemos un plan B, una arquitectura de proxy"
+    },
+    {
+      "id": 25,
+      "start": 143.7,
+      "end": 150.26,
+      "text": "inverso. Este plan B consiste en levantar un microservicio llamado LightLLM en ese mismo"
+    },
+    {
+      "id": 26,
+      "start": 150.26,
+      "end": 157.3,
+      "text": "puerto local. LightLLM actuará como un traductor universal en tiempo real. Cloud Code le hablará"
+    },
+    {
+      "id": 27,
+      "start": 157.3,
+      "end": 163.42,
+      "text": "en el protocolo de Anthropic, LightLLM lo traducirá al protocolo de OpenAI y lo enviará a la"
+    },
+    {
+      "id": 28,
+      "start": 163.42,
+      "end": 168.86,
+      "text": "nube para que lo procese un modelo de terceros, en este caso, los nuevos y brutales modelos"
+    },
+    {
+      "id": 29,
+      "start": 168.86,
+      "end": 174.66,
+      "text": "Kimi de Moonshot AI. Y una vez que hayamos conseguido comunicarnos, comenzaremos a generar"
+    },
+    {
+      "id": 30,
+      "start": 174.66,
+      "end": 179.82,
+      "text": "el curso de forma automática. Quiero destacar que mi forma de trabajar no es la que vamos"
+    },
+    {
+      "id": 31,
+      "start": 179.82,
+      "end": 184.86,
+      "text": "a presentar en este ejemplo. Este ejemplo es solo para que veamos un caso de uso con Cloud"
+    },
+    {
+      "id": 32,
+      "start": 184.86,
+      "end": 190.78,
+      "text": "Code y modelos en local y en la nube diferentes a los de Anthropic. Vamos a ver todo el proceso."
+    }
+  ],
+  "language": "es"
+}
